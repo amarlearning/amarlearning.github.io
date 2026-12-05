@@ -1,11 +1,11 @@
 /* Hallmark · shape: notebook column · genre: editorial · theme: custom · redesign: full · copy: verbatim · job: hire · idea: "a working engineer's notebook that stays out of the way" · vibe: "quiet, exact, white paper, warm stone night"
- * paper: #ffffff (surface: absolute) · accent: none, ink only · display: Geist · body: Geist · hero: avatar, name and nav, then the intro at lead size filling one 37rem column · nav: stacked under the identity, toggle at the right · footer: one line, copyright left, RSS right · imagery: none (the Litmus mark only) · signature: the theme toggle crossfades the page through a view transition; the Litmus card carries its own strip mark
+ * paper: #ffffff (surface: absolute) · accent: none, ink only · display: Geist · body: Geist · hero: avatar, name and nav, then the intro at lead size filling one 42rem column · nav: stacked under the identity, toggle at the right · footer: one line, copyright left, RSS right · imagery: none (the Litmus mark only) · signature: the theme toggle crossfades the page through a view transition; the Litmus card carries its own strip mark
  * axes: light/grotesk-sans/neutral · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R5 V4 · weakest: S, a clean column could be anyone's; the Litmus card with its own strip mark leads the page below the intro, and colour is left to the content */
 /* Hallmark · waive 7b · light paper is near-white #fbfaf7 and dark paper #171614, both in the token block · the owner picked burnt orange and soft black on near-white paper for light and davemiye.com's warm dark */
 /* Hallmark · waive 74 · the greys match the neutral scale kamran.fyi ships · the owner picked those exact greys for this site */
 /* Hallmark · waive 78 · section heads sit inline at title size over notebook rows · a Letter-shaped personal column, the reference reads the same way */
-/* Hallmark · waive 59 · notebook sections separate at 64px with no rules · a single 37rem column of short lists, 120px gaps would leave the page half empty */
+/* Hallmark · waive 59 · notebook sections separate at 64px with no rules · a single 42rem column of short lists, 120px gaps would leave the page half empty */
 /* Hallmark · waive 3 · the Work grid is two columns of name and line cards with no icons · the owner chose the kamran.fyi card grid for projects */
 
 /* light-dark(): the system picks the theme unless the toggle pins one through color-scheme */
@@ -19,7 +19,7 @@
   --weight-body: 430; --weight-medium: 520; --weight-strong: 600;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 520ms;
-  --container: 37rem; --gutter: 24px;
+  --container: 42rem; --gutter: 24px;
   --radius-card: 12px; --radius-small: 6px; --radius-pill: 999px; --rule-hair: 1px;
 
   --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;

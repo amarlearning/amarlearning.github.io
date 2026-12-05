@@ -364,15 +364,22 @@ body > footer {
 /* a garland of ASCII leaves over the footer line, drawn and swayed by custom_body.html; 200 cols × 30 rows, wider than the column */
 .footer-art {
   --cols: 200; --rows: 30;
-  width: min(100vw - 2 * var(--gutter), 60rem); margin: 0 0 0 50%; translate: -50%; padding: 0;
+  --art-w: min(100vw - 2 * var(--gutter), 60rem);
+  width: var(--art-w); margin: 0 0 0 50%; translate: -50%; padding: 0;
   overflow: hidden; background: none;
-  font: 700 calc(min(100vw - 2 * var(--gutter), 60rem) / (var(--cols) * 0.6))/1 var(--font-mono);
+  font: 700 calc(var(--art-w) / (var(--cols) * 0.6))/1 var(--font-mono);
   height: calc(var(--rows) * 1em); white-space: pre; user-select: none;
   --leaf-1: light-dark(#b4cb8c, #5d7440); --leaf-2: light-dark(#80a454, #87a85e); --leaf-3: light-dark(#4d7334, #b6d08c);
   --bloom-1: light-dark(#f2b07f, #d98455); --bloom-2: var(--mark-ink); --stem: light-dark(#a39684, #6b6157);
 }
 .footer-art .l1 { color: var(--leaf-1); } .footer-art .l2 { color: var(--leaf-2); } .footer-art .l3 { color: var(--leaf-3); }
 .footer-art .b1 { color: var(--bloom-1); } .footer-art .b2 { color: var(--bloom-2); } .footer-art .st { color: var(--stem); }
+/* phones: the full garland would shrink to a smudge, so draw it at a readable size and let the viewport crop its tapered ends */
+@media (max-width: 40rem) {
+  body > footer { overflow-x: clip; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .footer-art { --art-w: 36rem; }
+  .footer-meta { flex-direction: column; gap: var(--space-sm); text-align: center; }
+}
 
 .rss-link { display: inline-flex; align-items: center; gap: var(--space-2xs); color: inherit; text-decoration: none; }
 .rss-link:hover { color: var(--color-ink); }
