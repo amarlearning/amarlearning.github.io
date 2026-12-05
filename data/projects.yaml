@@ -1,3 +1,11 @@
+- title: blogsplain
+  icon: 🗺️
+  short: Engineering blog posts, taught visually
+  description: Agent skill that turns dense engineering blog posts (Discord, Stripe, Cloudflare…) into one offline HTML page that teaches them step by step, with accurate, sourced, animated diagrams. Works with Claude Code, Codex, Cursor and Gemini CLI.
+  links:
+    - name: code
+      url: https://github.com/amarlearning/blogsplain
+
 - title: Lore
   icon: 🧠
   short: Decision memory for Claude Code
