@@ -36,14 +36,11 @@
 	<meta itemprop="image" content="https://amarpandey.me/images/og-card.jpg">
 <meta name="referrer" content="no-referrer-when-downgrade" />
 
-  <link rel="stylesheet" href="/css/main.min.6d055c1d2b06fdebec06d632a4f744db4d9ab258e6a7db30b40c9220f2528524.css" integrity="sha256-bQVcHSsG/evsBtYypPdE202asljmp9swtAySIPJShSQ=">
+  <link rel="stylesheet" href="/css/main.min.eb7ec87fcbee44fd05f3d5bd6f750478ca51216e6f5be47302f64f2853fd204c.css" integrity="sha256-637If8vuRP0F89W9b3UEeMpRIW5vW&#43;RzAvZPKFP9IEw=">
 <script>try{if(sessionStorage.getItem("seen"))document.documentElement.classList.add("turned");sessionStorage.setItem("seen","1")}catch(e){}</script>
 <script>var t="dark";try{var s=localStorage.getItem("theme");if(s==="light")t=s}catch(e){}document.documentElement.dataset.theme=t</script>
 <meta name="color-scheme" content="dark light">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 
 
 
@@ -89,42 +86,42 @@
 </div>
 <section class="block" aria-labelledby="oss">
     <h2 class="block-head" id="oss">Open source</h2>
-    <div class="stamps">
+    <div class="oss">
     
-        <a class="stamp" href="https://github.com/apache/airflow" target="_blank" rel="noopener noreferrer">
-            <span class="stamp-top">
-                <img src="https://www.google.com/s2/favicons?domain=airflow.apache.org&sz=64" alt="" width="28" height="28" loading="lazy">
-                <span class="stamp-role">Contributor</span>
+        <a class="oss-card card" href="https://github.com/apache/airflow" target="_blank" rel="noopener noreferrer">
+            <span class="oss-top">
+                <img src="/images/logos/airflow.png" alt="" width="28" height="28" loading="lazy">
+                <span class="oss-role">Contributor</span>
             </span>
-            <span class="stamp-org">Apache Airflow</span>
-            <span class="stamp-desc">Contributed to the core scheduler and executor logic.</span>
+            <span class="oss-org">Apache Airflow</span>
+            <span class="oss-desc">Contributed to the core scheduler and executor logic.</span>
         </a>
     
-        <a class="stamp" href="https://github.com/cri-o/cri-o" target="_blank" rel="noopener noreferrer">
-            <span class="stamp-top">
-                <img src="https://www.google.com/s2/favicons?domain=cri-o.io&sz=64" alt="" width="28" height="28" loading="lazy">
-                <span class="stamp-role">Maintainer</span>
+        <a class="oss-card card" href="https://github.com/cri-o/cri-o" target="_blank" rel="noopener noreferrer">
+            <span class="oss-top">
+                <img src="/images/logos/cri-o.png" alt="" width="28" height="28" loading="lazy">
+                <span class="oss-role">Former maintainer</span>
             </span>
-            <span class="stamp-org">CRI-O</span>
-            <span class="stamp-desc">Worked on container runtime interface improvements.</span>
+            <span class="oss-org">CRI-O</span>
+            <span class="oss-desc">Worked on container runtime interface improvements.</span>
         </a>
     
-        <a class="stamp" href="https://github.com/duckduckgo" target="_blank" rel="noopener noreferrer">
-            <span class="stamp-top">
-                <img src="https://www.google.com/s2/favicons?domain=duckduckgo.com&sz=64" alt="" width="28" height="28" loading="lazy">
-                <span class="stamp-role">Maintainer</span>
+        <a class="oss-card card" href="https://github.com/duckduckgo" target="_blank" rel="noopener noreferrer">
+            <span class="oss-top">
+                <img src="/images/logos/duckduckgo.png" alt="" width="28" height="28" loading="lazy">
+                <span class="oss-role">Contributor</span>
             </span>
-            <span class="stamp-org">DuckDuckGo</span>
-            <span class="stamp-desc">Maintainer in DuckDuckGo&#39;s open source community.</span>
+            <span class="oss-org">DuckDuckGo</span>
+            <span class="oss-desc">Contributed to DuckDuckGo&#39;s open source community.</span>
         </a>
     
-        <a class="stamp" href="https://summerofcode.withgoogle.com/" target="_blank" rel="noopener noreferrer">
-            <span class="stamp-top">
-                <img src="https://www.google.com/s2/favicons?domain=summerofcode.withgoogle.com&sz=64" alt="" width="28" height="28" loading="lazy">
-                <span class="stamp-role">Student</span>
+        <a class="oss-card card" href="https://summerofcode.withgoogle.com/" target="_blank" rel="noopener noreferrer">
+            <span class="oss-top">
+                <img src="/images/logos/gsoc.png" alt="" width="28" height="28" loading="lazy">
+                <span class="oss-role">Student</span>
             </span>
-            <span class="stamp-org">Google Summer of Code</span>
-            <span class="stamp-desc">Worked on TEAMMATES at the National University of Singapore.</span>
+            <span class="oss-org">Google Summer of Code</span>
+            <span class="oss-desc">Worked on TEAMMATES at the National University of Singapore.</span>
         </a>
     
     </div>
@@ -135,21 +132,23 @@
     
         
         
-        <article class="tile tile-lead">
-            <span class="tile-art tone-0" aria-hidden="true">
-<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
-  <path pathLength="1" d="M28 16h48a4 4 0 0 1 4 4v80a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4ZM34 30h36M34 40h40M34 50h32M34 60h40M34 70h36M34 80h28M34 90h38"/>
-  <path pathLength="1" d="M94 60h28M114 52l8 8-8 8"/>
-  <path pathLength="1" d="M142 16h76a4 4 0 0 1 4 4v80a4 4 0 0 1-4 4h-76a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4Z"/>
-  <path pathLength="1" d="M150 30h20v14h-20ZM190 30h20v14h-20ZM170 62h20v14h-20ZM170 37h20M160 44l14 18M200 44l-14 18"/>
-  <circle pathLength="1" cx="164" cy="92" r="3"/><circle pathLength="1" cx="180" cy="92" r="3"/><circle pathLength="1" cx="196" cy="92" r="3"/>
-  <path pathLength="1" d="M167 92h10M183 92h10"/>
+        <article class="card tile tile-lead">
+            <span class="tile-art" aria-hidden="true">
+<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <rect pathLength="1" x="38" y="26" width="48" height="68" rx="5"/>
+  <path pathLength="1" d="M48 40H66M48 50H76M48 60H76M48 70H76M48 80H66"/>
+  <path pathLength="1" d="M98 60H122M115 53L122 60L115 67"/>
+  <rect pathLength="1" x="134" y="26" width="68" height="68" rx="5"/>
+  <path pathLength="1" d="M144 38H160V50H144ZM176 38H192V50H176ZM160 44H176M152 50V76H160M184 50V76H176"/>
+  <rect class="hot fill" x="160" y="70" width="16" height="12"/>
 </svg>
 </span>
 
-            
             <div class="tile-body">
-                <h3 class="tile-title"><a href="https://github.com/amarlearning/blogsplain" target="_blank" rel="noopener noreferrer">blogsplain</a></h3>
+                <div class="tile-head">
+                    <h3 class="tile-title"><a href="https://github.com/amarlearning/blogsplain" target="_blank" rel="noopener noreferrer">blogsplain</a></h3>
+                    
+                </div>
                 <p class="tile-desc">Agent skill that turns dense engineering blog posts (Discord, Stripe, Cloudflare…) into one offline HTML page that teaches them step by step, with accurate, sourced, animated diagrams. Works with Claude Code, Codex, Cursor and Gemini CLI.</p>
                 <div class="tile-links">
                     <a class="pill" href="https://github.com/amarlearning/blogsplain" target="_blank" rel="noopener noreferrer">code <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
@@ -160,19 +159,22 @@
     
         
         
-        <article class="tile">
-            <span class="tile-art tone-1" aria-hidden="true">
-<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
-  <path pathLength="1" d="M16 86H224"/>
-  <circle pathLength="1" cx="52" cy="86" r="6"/><circle pathLength="1" cx="104" cy="86" r="6"/><circle pathLength="1" cx="156" cy="86" r="6"/><circle pathLength="1" cx="204" cy="86" r="6"/>
-  <path pathLength="1" d="M104 80V60M74 24h60a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H74a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4ZM82 36h44M82 46h28"/>
-  <path pathLength="1" d="M204 80V66M184 36h40a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4h-40a4 4 0 0 1-4-4V40a4 4 0 0 1 4-4ZM190 46h30M190 55h18"/>
+        <article class="card tile">
+            <span class="tile-art" aria-hidden="true">
+<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path pathLength="1" d="M38 89H49M59 89H93M103 89H137M147 89H181M191 89H202"/>
+  <circle pathLength="1" cx="54" cy="89" r="5"/><circle pathLength="1" cx="98" cy="89" r="5"/><circle pathLength="1" cx="186" cy="89" r="5"/>
+  <rect pathLength="1" x="72" y="26" width="96" height="40" rx="5"/>
+  <path pathLength="1" d="M84 40H156M84 52H132M142 66V84"/>
+  <circle class="hot fill" cx="142" cy="89" r="5"/>
 </svg>
 </span>
 
-            
             <div class="tile-body">
-                <h3 class="tile-title"><a href="https://github.com/amarlearning/lore" target="_blank" rel="noopener noreferrer">Lore</a></h3>
+                <div class="tile-head">
+                    <h3 class="tile-title"><a href="https://github.com/amarlearning/lore" target="_blank" rel="noopener noreferrer">Lore</a></h3>
+                    
+                </div>
                 <p class="tile-desc">Persistent decision memory layer for Claude Code — captures the reasoning, rejected alternatives, and constraints behind every commit so future sessions know not just what changed, but why.</p>
                 <div class="tile-links">
                     <a class="pill" href="https://github.com/amarlearning/lore" target="_blank" rel="noopener noreferrer">code <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
@@ -183,19 +185,21 @@
     
         
         
-        <article class="tile">
-            <span class="tile-art tone-2" aria-hidden="true">
-<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
-  <path pathLength="1" d="M110 14l40 20-40 20-40-20ZM70 34v44l40 20V54M150 34v44l-40 20M90 24l40 20"/>
-  <circle pathLength="1" cx="190" cy="74" r="20"/><circle pathLength="1" cx="190" cy="74" r="5"/>
-  <path pathLength="1" d="M190 54v15M190 79v15M170 74h15M195 74h15"/>
-  <path pathLength="1" d="M28 74h26M46 66l8 8-8 8"/>
+        <article class="card tile">
+            <span class="tile-art" aria-hidden="true">
+<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path pathLength="1" d="M38 60H66M59 53L66 60L59 67"/>
+  <path pathLength="1" d="M120 26L154 43V77L120 94L86 77V43ZM86 43L120 60L154 43M120 60V94"/>
+  <path class="hot" pathLength="1" d="M103 34.5L137 51.5V64"/>
+  <path pathLength="1" d="M174 60H202M195 53L202 60L195 67"/>
 </svg>
 </span>
 
-            
             <div class="tile-body">
-                <h3 class="tile-title"><a href="https://github.com/amarlearning/uv-bundler" target="_blank" rel="noopener noreferrer">uv-bundler</a></h3>
+                <div class="tile-head">
+                    <h3 class="tile-title"><a href="https://github.com/amarlearning/uv-bundler" target="_blank" rel="noopener noreferrer">uv-bundler</a></h3>
+                    
+                </div>
                 <p class="tile-desc">Build deployment-ready Python artifacts for Linux from any machine. Uses Ghost Resolution to cross-compile platform-specific wheels without Docker or a Linux build server.</p>
                 <div class="tile-links">
                     <a class="pill" href="https://github.com/amarlearning/uv-bundler" target="_blank" rel="noopener noreferrer">code <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
@@ -206,20 +210,22 @@
     
         
         
-        <article class="tile">
-            <span class="tile-art tone-3" aria-hidden="true">
-<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
-  <path pathLength="1" d="M24 18v82h200"/>
-  <path pathLength="1" d="M24 34l26-6 24 20 24-6 24 22 26-6 26 24 28-4"/>
-  <circle pathLength="1" cx="176" cy="84" r="6"/>
-  <path class="no-draw" d="M24 84h200" stroke-dasharray="3 6" stroke-width="1.2"/>
+        <article class="card tile">
+            <span class="tile-art" aria-hidden="true">
+<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path pathLength="1" d="M38 26V94H202"/>
+  <path stroke-dasharray="2 5" stroke-width="1.25" opacity=".6" d="M46 76H202"/>
+  <path pathLength="1" d="M50 34L70 46L90 40L110 58L130 52L154 76L176 60L202 66"/>
+  <circle class="hot fill" cx="154" cy="76" r="5"/>
 </svg>
 </span>
 
-            <span class="tile-note">11k&#43; downloads</span>
             <div class="tile-body">
-                <h3 class="tile-title"><a href="https://github.com/amarlearning/spot-optimizer" target="_blank" rel="noopener noreferrer">Spot Optimizer</a></h3>
-                <p class="tile-desc">Tool to optimize AWS Spot Instance usage, reducing cloud costs through automated instance management and dynamic scaling.</p>
+                <div class="tile-head">
+                    <h3 class="tile-title"><a href="https://github.com/amarlearning/spot-optimizer" target="_blank" rel="noopener noreferrer">Spot Optimizer</a></h3>
+                    <span class="tile-note">13k&#43; downloads</span>
+                </div>
+                <p class="tile-desc">Python library that picks the most stable, cost-effective AWS Spot instances for the cores, memory, region and architecture you need.</p>
                 <div class="tile-links">
                     <a class="pill" href="https://github.com/amarlearning/spot-optimizer" target="_blank" rel="noopener noreferrer">code <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
 </a>
@@ -229,18 +235,21 @@
     
         
         
-        <article class="tile">
-            <span class="tile-art tone-4" aria-hidden="true">
-<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
-  <g fill="currentColor" stroke="none" opacity=".22"><rect x="102" y="40" width="24" height="24"/><rect x="126" y="40" width="24" height="24"/><rect x="126" y="64" width="24" height="24"/><rect x="150" y="64" width="24" height="24"/><rect x="78" y="16" width="24" height="24"/></g>
-  <path pathLength="1" d="M30 16h192M30 40h192M30 64h192M30 88h192M30 112h192"/>
-  <path pathLength="1" d="M30 16v96M54 16v96M78 16v96M102 16v96M126 16v96M150 16v96M174 16v96M198 16v96M222 16v96"/>
+        <article class="card tile">
+            <span class="tile-art" aria-hidden="true">
+<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="currentColor" stroke="none" opacity=".12" d="M94.5 26H145.5V77H94.5Z"/>
+  <path pathLength="1" d="M43.5 26H196.5M43.5 43H196.5M43.5 60H196.5M43.5 77H196.5M43.5 94H196.5"/>
+  <path pathLength="1" d="M43.5 26V94M60.5 26V94M77.5 26V94M94.5 26V94M111.5 26V94M128.5 26V94M145.5 26V94M162.5 26V94M179.5 26V94M196.5 26V94"/>
+  <rect class="hot fill" x="111.5" y="43" width="17" height="17"/>
 </svg>
 </span>
 
-            
             <div class="tile-body">
-                <h3 class="tile-title"><a href="https://geohashviz.amarpandey.me/" target="_blank" rel="noopener noreferrer">GeohashViz</a></h3>
+                <div class="tile-head">
+                    <h3 class="tile-title"><a href="https://geohashviz.amarpandey.me/" target="_blank" rel="noopener noreferrer">GeohashViz</a></h3>
+                    
+                </div>
                 <p class="tile-desc">A web application that lets you visualize geohashes in bulk.</p>
                 <div class="tile-links">
                     <a class="pill" href="https://github.com/amarlearning/geohashviz" target="_blank" rel="noopener noreferrer">code <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
@@ -252,18 +261,21 @@
     
         
         
-        <article class="tile">
-            <span class="tile-art tone-0" aria-hidden="true">
-<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
-  <path pathLength="1" d="M36 18h80a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H70L52 82V68H36a10 10 0 0 1-10-10V28a10 10 0 0 1 10-10ZM44 36h64M44 48h40"/>
-  <path pathLength="1" d="M138 54h62a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-8v14l-16-14h-38a10 10 0 0 1-10-10V64a10 10 0 0 1 10-10Z"/>
-  <circle pathLength="1" cx="156" cy="77" r="2.5"/><circle pathLength="1" cx="169" cy="77" r="2.5"/><circle pathLength="1" cx="182" cy="77" r="2.5"/>
+        <article class="card tile">
+            <span class="tile-art" aria-hidden="true">
+<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path pathLength="1" d="M43 26H113A5 5 0 0 1 118 31V57A5 5 0 0 1 113 62H64L54 71V62H43A5 5 0 0 1 38 57V31A5 5 0 0 1 43 26Z"/>
+  <path pathLength="1" d="M50 39H106M50 49H84"/>
+  <path pathLength="1" d="M127 49H197A5 5 0 0 1 202 54V80A5 5 0 0 1 197 85H186V94L176 85H127A5 5 0 0 1 122 80V54A5 5 0 0 1 127 49Z"/>
+  <g class="hot fill"><circle cx="150" cy="67" r="2"/><circle cx="162" cy="67" r="2"/><circle cx="174" cy="67" r="2"/></g>
 </svg>
 </span>
 
-            
             <div class="tile-body">
-                <h3 class="tile-title"><a href="https://github.com/amarlearning/chat-rooms" target="_blank" rel="noopener noreferrer">Chat Rooms</a></h3>
+                <div class="tile-head">
+                    <h3 class="tile-title"><a href="https://github.com/amarlearning/chat-rooms" target="_blank" rel="noopener noreferrer">Chat Rooms</a></h3>
+                    
+                </div>
                 <p class="tile-desc">Real-time public/private chat application using Spring Boot and WebSockets.</p>
                 <div class="tile-links">
                     <a class="pill" href="https://github.com/amarlearning/chat-rooms" target="_blank" rel="noopener noreferrer">code <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
@@ -276,7 +288,7 @@
 </section>
 
   </main>
-  <footer><pre class="footer-art" aria-hidden="true"></pre>
+  <footer>
 <div class="footer-meta">
   <span>© 2026 Amar Prakash Pandey</span>
   <span class="footer-links">
@@ -296,233 +308,7 @@
 </div>
 </footer>
 
-  <script>
-(function () {
-  var root = document.documentElement;
-  var button = document.querySelector(".theme-toggle");
-  if (!button) return;
-  function current() {
-    return root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  }
-  function sync() { button.setAttribute("aria-pressed", current() === "dark"); }
-  sync();
-  button.addEventListener("click", function () {
-    var next = current() === "dark" ? "light" : "dark";
-    var apply = function () {
-      root.dataset.theme = next;
-      try { localStorage.setItem("theme", next); } catch (e) {}
-      sync();
-      var frame = document.querySelector("iframe.giscus-frame");
-      if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: next } } }, "https://giscus.app");
-    };
-    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(apply);
-    else apply();
-  });
-})();
-</script>
-<script>
-
-document.addEventListener("click", function (e) {
-  var b = e.target.closest(".code-copy");
-  if (!b) return;
-  var text = b.closest(".code").querySelector("pre code").innerText;
-  function done() {
-    b.textContent = "Copied";
-    b.classList.add("done");
-    setTimeout(function () { b.textContent = "Copy"; b.classList.remove("done"); }, 1600);
-  }
-  function fallback() {
-    var t = document.createElement("textarea");
-    t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;opacity:0";
-    document.body.appendChild(t); t.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (err) {}
-    t.remove();
-    if (ok) done();
-  }
-  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback);
-  else fallback();
-});
-
-(function () {
-  var toc = document.querySelector(".toc");
-  if (!toc) return;
-  var links = {}, current = null;
-  toc.querySelectorAll("a[href^='#']").forEach(function (a) { links[decodeURIComponent(a.hash.slice(1))] = a; });
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting || !links[e.target.id]) return;
-      if (current) current.removeAttribute("aria-current");
-      current = links[e.target.id];
-      current.setAttribute("aria-current", "true");
-    });
-  }, { rootMargin: "0px 0px -70% 0px" });
-  document.querySelectorAll(".prose h2[id], .prose h3[id]").forEach(function (h) { io.observe(h); });
-})();
-</script>
-<script>
-
-(function () {
-  var imgs = document.querySelectorAll(".prose.post img");
-  if (!imgs.length) return;
-  var box = document.createElement("dialog"), big = document.createElement("img");
-  box.className = "lightbox";
-  box.setAttribute("aria-label", "Image");
-  box.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close">&times;</button>';
-  box.appendChild(big);
-  document.body.appendChild(box);
-  box.addEventListener("click", function () { box.close(); });
-  imgs.forEach(function (img) {
-    img.tabIndex = 0;
-    img.setAttribute("role", "button");
-    function open() { big.src = img.currentSrc || img.src; big.alt = img.alt; box.showModal(); }
-    img.addEventListener("click", open);
-    img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
-  });
-})();
-</script>
-<script>
-
-(function () {
-  var pre = document.querySelector(".footer-art");
-  if (!pre) return;
-  var W = 200, H = 30, AX = 0.6;           
-  var PW = W * AX, RAMP = ".:-=+*x%#@";
-  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  function vine(px) { return 18 + 3.2 * Math.sin(px * 0.075) + 1.4 * Math.sin(px * 0.21 + 1); }
-  function taper(px) { return Math.pow(Math.sin(Math.PI * Math.min(Math.max(px / PW, 0), 1)), 0.6); }
-  var leaves = [], blooms = [], noise = [];
-  function leaf(px, up, t) { leaves.push({ x: px, a: up ? -(0.3 + rnd() * 1.0) : 0.25 + rnd() * 0.9, L: (4 + rnd() * 6) * t + 1.5, w: (1.2 + rnd() * 1.3) * t + 0.5, flip: rnd() < 0.3 }); }
-  for (var px = 2; px < PW - 2; px += 1.2 + rnd() * 1.4) {
-    var t = taper(px);
-    if (rnd() < 0.12) continue;            
-    leaf(px, rnd() < 0.55, t);
-    if (rnd() < 0.45) leaf(px + rnd(), rnd() < 0.5, t);
-    if (rnd() < 0.2 && t > 0.35) blooms.push({ x: px + rnd() * 2, dy: -2 - rnd() * 4, r: 1.2 + rnd() * 1.4 });
-  }
-  for (var i = 0; i < W * H; i++) noise.push(rnd());
-  var val = new Float32Array(W * H), kind = new Uint8Array(W * H);
-
-  function frame(time) {
-    val.fill(0); kind.fill(0);
-    leaves.forEach(function (lf) {
-      var bx = lf.x, by = vine(bx), a = lf.a + 0.14 * Math.sin(time * 0.0011 - bx * 0.09);
-      if (lf.flip) a = Math.PI - a;
-      var dx = Math.cos(a), dy = Math.sin(a), ex = bx + dx * lf.L, ey = by + dy * lf.L, pad = lf.w + 1;
-      var c0 = Math.max(0, Math.floor((Math.min(bx, ex) - pad) / AX)), c1 = Math.min(W - 1, Math.ceil((Math.max(bx, ex) + pad) / AX));
-      var r0 = Math.max(0, Math.floor(Math.min(by, ey) - pad)), r1 = Math.min(H - 1, Math.ceil(Math.max(by, ey) + pad));
-      for (var r = r0; r <= r1; r++) for (var c = c0; c <= c1; c++) {
-        var qx = c * AX - bx, qy = r - by, u = (qx * dx + qy * dy) / lf.L;
-        if (u <= 0 || u >= 1) continue;
-        var half = lf.w * Math.pow(Math.sin(Math.PI * u), 0.8), v = 1 - Math.abs(qx * dy - qy * dx) / half, k = r * W + c;
-        if (v > val[k]) { val[k] = v; kind[k] = 1; }
-      }
-    });
-    blooms.forEach(function (b, n) {
-      var bx = b.x + 0.4 * Math.sin(time * 0.0013 + n), by = vine(b.x) + b.dy;
-      for (var r = Math.floor(by - b.r - 1); r <= by + b.r + 1; r++) for (var c = Math.floor((bx - b.r - 1) / AX); c <= (bx + b.r + 1) / AX; c++) {
-        if (r < 0 || r >= H || c < 0 || c >= W) continue;
-        var v = 1 - Math.hypot(c * AX - bx, r - by) / b.r, k = r * W + c;
-        if (v > 0) { val[k] = Math.max(v, 0.35); kind[k] = 2; }
-      }
-    });
-    for (var c = 0; c < W; c++) {        
-      var y = vine(c * AX), r = Math.round(y), k = r * W + c, s = vine(c * AX + AX) - y;
-      if (taper(c * AX) > 0.15 && !kind[k]) { kind[k] = 3; val[k] = s > 0.25 ? 0.1 : s < -0.25 ? 0.2 : 0.3; }
-    }
-    var out = "";
-    for (var r = 0; r < H; r++) {
-      var cls = "", run = "";
-      for (var c = 0; c < W; c++) {
-        var k = r * W + c, v = val[k], n = noise[k], ch = " ", cl = "";
-        if (kind[k] === 3) { ch = v < 0.15 ? "\\" : v < 0.25 ? "/" : "~"; cl = "st"; }
-        else if (kind[k] && v > n * 0.3) {
-          ch = RAMP[Math.min(RAMP.length - 1, Math.floor((v * 0.8 + n * 0.3) * RAMP.length))];
-          cl = kind[k] === 2 ? (v > 0.45 ? "b2" : "b1") : v > 0.6 ? "l3" : v > 0.3 ? "l2" : "l1";
-        }
-        if (cl !== cls) { out += cls ? '<span class="' + cls + '">' + run + "</span>" : run; cls = cl; run = ""; }
-        run += ch;
-      }
-      out += (cls ? '<span class="' + cls + '">' + run + "</span>" : run) + "\n";
-    }
-    pre.innerHTML = out;
-  }
-
-  frame(0);
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var on = false, last = 0;
-  function loop(t) { if (!on) return; if (t - last > 90) { last = t; frame(t); } requestAnimationFrame(loop); }
-  new IntersectionObserver(function (e) { var was = on; on = e[0].isIntersecting; if (on && !was) requestAnimationFrame(loop); }).observe(pre);
-})();
-</script>
-<script>
-
-(function () {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var bee = document.createElement("div");
-  bee.className = "bee"; bee.setAttribute("aria-hidden", "true");
-  bee.innerHTML = '<div class="bee-model"><i class="side r"></i><i class="side l"></i><i class="top"></i><i class="bottom"></i><i class="front"></i><i class="back"></i><i class="ant r"></i><i class="ant l"></i><i class="wing r"></i><i class="wing l"></i></div>';
-  document.body.appendChild(bee);
-  var model = bee.firstChild, W = function () { return document.documentElement.clientWidth; };
-  var x = W() * 0.85, y = scrollY + innerHeight * 0.75, vx = 0, vy = 0, tx = x, ty = y, rest = 1, yaw = -30, last = performance.now();
-  function pick() { tx = 30 + Math.random() * (W() - 60); ty = scrollY + 50 + Math.random() * (innerHeight - 100); }
-  function step(now) {
-    var dt = Math.min((now - last) / 1000, 0.05); last = now;
-    if (Math.abs(y - (scrollY + innerHeight / 2)) > innerHeight * 0.8 && rest > 0.3) rest = 0.3;   
-    if (rest > 0) { rest -= dt; vx *= 0.92; vy *= 0.92; if (rest <= 0) pick(); }
-    else {
-      var dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy), k = Math.min(1, dt * 2.2), sp = Math.min(110, 40 + d);
-      if (d < 10) rest = 0.6 + Math.random() * 2.4;
-      else { vx += (dx / d * sp - vx) * k; vy += (dy / d * sp - vy) * k; }
-    }
-    x += vx * dt; y += vy * dt;
-    if (Math.abs(vx) > 6) yaw += ((vx > 0 ? -30 : -150) - yaw) * Math.min(1, dt * 4);   
-    bee.style.transform = "translate3d(" + x.toFixed(1) + "px," + (y + Math.sin(now / 170) * 3).toFixed(1) + "px,0)";
-    model.style.transform = "rotateX(-20deg) rotateY(" + yaw.toFixed(1) + "deg) rotateZ(" + (-vy * 0.08).toFixed(1) + "deg)";
-    requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-})();
-</script>
-<script>
-
-(function () {
-  var click = new Audio("/sounds/click.mp3");
-  click.preload = "auto";
-  document.addEventListener("pointerdown", function (e) {
-    if (e.button) return;
-    var a = click.cloneNode(); a.volume = 0.5;
-    a.play().catch(function () {});
-  }, { passive: true });
-})();
-</script>
-<script>
-
-(function () {
-  var talks = document.querySelectorAll("a.talk[data-video]");
-  if (!talks.length) return;
-  var box = document.createElement("dialog");
-  box.className = "lightbox";
-  box.setAttribute("aria-label", "Video");
-  box.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close">&times;</button>';
-  document.body.appendChild(box);
-  box.addEventListener("click", function () { box.close(); });
-  box.addEventListener("close", function () { var f = box.querySelector("iframe"); if (f) f.remove(); });
-  talks.forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-      e.preventDefault();
-      var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(a.dataset.video) + "?autoplay=1&rel=0";
-      f.title = a.querySelector(".talk-title").textContent;
-      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      f.allowFullscreen = true;
-      box.appendChild(f);
-      box.showModal();
-    });
-  });
-})();
-</script>
+  <script defer src="/js/theme.min.0f0b9f7332abf3435436c4594c104661de6f2f2d9441f51eb494af92981cad15.js" integrity="sha256-DwufczKr80NUNsRZTBBGYd5vLy2UQfUetJSvkpgcrRU="></script>
 </body>
 
 </html>
