@@ -1,23 +1,42 @@
+# organization, logo and url are used by the org shortcode on other pages; the rest is the Projects page's graph.
+# stars is only a fallback: the build asks GitHub for the current number (layouts/partials/github-repo.html)
 - organization: Apache Airflow
   logo: airflow.png
-  role: Contributor
-  description: Contributed to the core scheduler and executor logic.
   url: https://github.com/apache/airflow
+  role: Contributor
+  description: Core scheduler and executor logic
+  repo: apache/airflow
+  merged: 4
+  years: 2023 to 2025
+  stars: 48061
 
 - organization: CRI-O
   logo: cri-o.png
-  role: Former maintainer
-  description: Worked on container runtime interface improvements.
   url: https://github.com/cri-o/cri-o
-
-- organization: DuckDuckGo
-  logo: duckduckgo.png
-  role: Contributor
-  description: Contributed to DuckDuckGo's open source community.
-  url: https://github.com/duckduckgo
+  role: Former maintainer
+  description: Container runtime for Kubernetes
+  repo: cri-o/cri-o
+  merged: 5
+  years: 2022 to 2023
+  stars: 5713
 
 - organization: Google Summer of Code
   logo: gsoc.png
-  role: Student
-  description: Worked on TEAMMATES at the National University of Singapore.
   url: https://summerofcode.withgoogle.com/
+  title: TEAMMATES
+  role: Google Summer of Code
+  description: Peer feedback tool, National University of Singapore
+  repo: TEAMMATES/teammates
+  merged: 26
+  years: 2017 to 2020
+  stars: 1859
+
+- organization: DuckDuckGo
+  logo: duckduckgo.png
+  url: https://github.com/duckduckgo
+  role: Contributor
+  description: Instant answers
+  repo: duckduckgo/zeroclickinfo-goodies
+  merged: 5
+  years: 2016
+  stars: 985

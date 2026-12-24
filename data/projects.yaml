@@ -1,4 +1,17 @@
+# Newest first. home: one of the four panels on the home page. highlight: large on the Projects page, with its numbers
+# (stars and forks are fallbacks for what GitHub says at build time); note replaces the forks.
+- title: HNPeek
+  when: Now
+  highlight: true
+  note: Live at hnpeek.com
+  short: Hacker News, with the comments first
+  links:
+    - name: site
+      url: https://hnpeek.com
+
 - title: blogsplain
+  home: true
+  when: Dec 2026
   icon: 🗺️
   short: Engineering blog posts, taught visually
   description: Agent skill that turns dense engineering blog posts (Discord, Stripe, Cloudflare…) into one offline HTML page that teaches them step by step, with accurate, sourced, animated diagrams. Works with Claude Code, Codex, Cursor and Gemini CLI.
@@ -7,6 +20,8 @@
       url: https://github.com/amarlearning/blogsplain
 
 - title: Lore
+  home: true
+  when: Apr 2026
   icon: 🧠
   short: Decision memory for Claude Code
   description: Persistent decision memory layer for Claude Code — captures the reasoning, rejected alternatives, and constraints behind every commit so future sessions know not just what changed, but why.
@@ -15,6 +30,8 @@
       url: https://github.com/amarlearning/lore
 
 - title: uv-bundler
+  home: true
+  when: Feb 2026
   icon: 📦
   short: Linux-ready Python builds from any machine
   description: Build deployment-ready Python artifacts for Linux from any machine. Uses Ghost Resolution to cross-compile platform-specific wheels without Docker or a Linux build server.
@@ -23,8 +40,12 @@
       url: https://github.com/amarlearning/uv-bundler
 
 - title: Spot Optimizer
+  home: true
+  when: Dec 2024
+  highlight: true
+  stars: 10
   icon: 💸
-  short: Picks the cheapest stable AWS Spot instances
+  short: Finds cheap, stable AWS Spot instances
   note: 13k+ downloads
   description: Python library that picks the most stable, cost-effective AWS Spot instances for the cores, memory, region and architecture you need.
   links:
@@ -32,6 +53,7 @@
       url: https://github.com/amarlearning/spot-optimizer
 
 - title: GeohashViz
+  when: Apr 2024
   icon: 🌍
   short: Visualize geohashes in bulk
   description: A web application that lets you visualize geohashes in bulk.
@@ -42,8 +64,20 @@
       url: https://geohashviz.amarpandey.me/
 
 - title: Chat Rooms
+  when: Oct 2018
+  short: Real-time chat with Spring Boot and WebSockets
   icon: 💬
   description: Real-time public/private chat application using Spring Boot and WebSockets.
   links:
     - name: code
       url: https://github.com/amarlearning/chat-rooms
+
+- title: Finger Detection and Tracking
+  when: Jun 2018
+  highlight: true
+  stars: 409
+  forks: 148
+  short: Tracks your fingertip live on camera
+  links:
+    - name: code
+      url: https://github.com/amarlearning/Finger-Detection-and-Tracking

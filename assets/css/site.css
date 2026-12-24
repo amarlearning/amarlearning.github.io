@@ -201,40 +201,48 @@ code, pre { font-family: var(--font-mono); }
 .button:active { transform: scale(0.97); }
 
 .icon-arrow { width: 14px; height: 14px; flex-shrink: 0; transition: transform var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-a:hover > .icon-arrow, a:hover .tile-head .icon-arrow { transform: translate(1px, -1px); }
+a:hover > .icon-arrow, a:hover .panel-name .icon-arrow { transform: translate(1px, -1px); }
 
-/* projects (home and /projects): a pen drawing of what each does (layouts/partials/project-art.html), flat on the card;
-   it redraws itself on hover */
-.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
-.tile { overflow: hidden; }
-.tile-lead { grid-column: 1 / -1; }
-/* a last tile with no partner fills its row, drawing on the left and words on the right, split where the columns split */
-@media (min-width: 40.01rem) {
-  .tile-lead ~ .tile:last-child:nth-child(even) { grid-column: 1 / -1; flex-direction: row; }
-  .tile-lead ~ .tile:last-child:nth-child(even) .tile-art { flex: 0 0 calc((100% - var(--space-md)) / 2); height: auto; min-height: 128px; border-right: var(--rule-hair) solid var(--color-rule); border-bottom: 0; }
-}
-.tile-art { display: block; height: 128px; color: var(--color-ink-2); background: var(--color-paper-art); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.tile-lead .tile-art { height: 168px; }
-.tile-art svg { width: 100%; height: 100%; }
+/* projects: a pen drawing of what each does (layouts/partials/project-art.html), which draws itself when you reach for it */
+.tile-art { display: block; color: var(--color-ink-2); }
 .tile-art .hot { stroke: var(--mark-ink); }
 .tile-art .fill { fill: var(--mark-ink); }
 .tile-art [pathLength] { stroke-dasharray: 1; }
-.tile-body { display: flex; flex: 1; flex-direction: column; gap: var(--space-2xs); padding: var(--space-sm) var(--space-md) var(--space-md); }
-.tile-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); }
-.tile-head .icon-arrow { color: var(--color-muted); }
-.tile-title { color: var(--color-ink); font-size: var(--text-md); font-weight: var(--weight-strong); letter-spacing: -0.01em; }
-.tile-lead .tile-title { font-size: var(--text-xl); }
-.tile-title a { color: inherit; text-decoration: none; }
-.tile-title a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.tile-desc { flex: 1; color: var(--color-muted); font-size: var(--text-sm); line-height: 1.55; }
-.tile-lead .tile-desc { color: var(--color-ink-2); font-size: var(--text-body); }
-.tile-links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
-.tile-note { color: var(--note-ink); font-family: var(--font-hand); font-size: 1.3rem; font-weight: 600; line-height: 1; white-space: nowrap; }
-@media (hover: hover) and (pointer: fine) {
-  .tile:hover .tile-head .icon-arrow { color: var(--color-ink); }
+/* home: four panels side by side. The open one takes the room and flips to the other theme's colours */
+.panels { display: flex; gap: var(--space-xs); height: 288px; }
+.panel {
+  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden;
+  border-radius: var(--radius-card); background: var(--color-paper-art); box-shadow: inset 0 0 0 1px var(--color-rule);
+  color: var(--color-ink); text-decoration: none;
+  transition: flex 450ms var(--ease-out), background-color 300ms var(--ease-out);
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .tile:hover .tile-art [pathLength] { animation: pen-draw 900ms var(--ease-out) both; }
+.panel.is-open { flex-grow: 5.5; color-scheme: dark; background: var(--color-paper); box-shadow: none; }
+:root[data-theme="dark"] .panel.is-open { color-scheme: light; }
+.panel.is-open:focus-visible { outline-offset: -6px; }   /* its ring is drawn in the flipped colours, so keep it inside */
+.panel-tab {
+  position: absolute; bottom: 20px; left: 50%; translate: -50% 0; rotate: 180deg; writing-mode: vertical-rl;
+  font-size: var(--text-title); font-weight: var(--weight-medium); line-height: 1.2; letter-spacing: -0.01em; white-space: nowrap;
+  transition: opacity 200ms var(--ease-out);
+}
+.is-open .panel-tab { opacity: 0; }
+.panel-body { position: absolute; bottom: 22px; left: var(--space-lg); width: 320px; opacity: 0; }   /* a set width, so words don't rewrap while it opens */
+.is-open .panel-body { opacity: 1; transition: opacity 300ms var(--ease-out) 140ms; }
+.panel-name { display: flex; align-items: center; gap: var(--space-xs); font-size: 1.75rem; font-weight: var(--weight-medium); line-height: 1.2; letter-spacing: -0.025em; }
+.panel-desc { display: block; margin-top: var(--space-2xs); color: var(--color-ink-2); font-size: var(--text-sm); line-height: 1.5; }
+/* every drawing fills x 38-202, y 26-94 of its 240x120 box; crop to exactly that */
+.panel .tile-art { position: relative; width: 256px; height: auto; aspect-ratio: 164 / 68; margin-bottom: 40px; }
+.panel .tile-art svg { position: absolute; top: -38.24%; left: -23.17%; width: 146.34%; height: auto; stroke-width: 1.35; }
+@media (max-width: 40rem) {   /* stacked: a tap opens one */
+  .panels { flex-direction: column; height: auto; }
+  .panel { flex: 0 0 60px; }
+  .panel.is-open { flex: 0 0 248px; }
+  .panel-tab { top: 0; bottom: 0; left: var(--space-md); translate: none; rotate: none; writing-mode: horizontal-tb; line-height: 60px; }
+  .panel-body { bottom: 18px; left: var(--space-md); width: calc(100vw - 4 * var(--space-md)); }
+  .panel .tile-art { width: 232px; margin-bottom: 32px; }
+  .panel-name { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-open .tile-art [pathLength] { animation: pen-draw 800ms var(--ease-out) 140ms both; }
 }
 @keyframes pen-draw { from { stroke-dashoffset: 1; } }
 
@@ -457,24 +465,53 @@ html:active-view-transition-type(page-turn)::view-transition-new(root) { animati
   header nav { column-gap: var(--space-md); margin-bottom: var(--space-xl); }
 }
 
-/* small outlined links on the project cards */
-.pill {
-  display: inline-flex; align-items: center; gap: var(--space-3xs); min-height: 26px; padding: 0 var(--space-xs);
-  border: var(--rule-hair) solid var(--color-rule-strong); border-radius: var(--radius-pill);
-  color: var(--color-ink-2); font-size: var(--text-xs); text-decoration: none;
-  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+/* projects page: one commit graph. Rows are as tall as their words; the curves are fixed drawings hung from the top of a row */
+.graph ul { margin: 0; padding: 0; list-style: none; }
+.graph-head, .graph-row { position: relative; margin: 0; padding-left: 64px; }
+.graph-head { display: flex; align-items: center; height: 72px; font-size: var(--text-sm); font-weight: var(--weight-strong); }
+/* the line runs through every row and stops where the side branch leaves */
+.graph ul + .graph-head:not(.is-fork)::before, .graph-row::before { content: ""; position: absolute; top: 0; bottom: 0; left: 5.25px; width: 1.5px; background: var(--color-ink); }
+.graph-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-md); padding-top: 18px; padding-bottom: 22px; }
+.graph-row > :not(svg) { grid-column: 1; margin: 0; }   /* not the curves: they hang from the row itself, not its first column */
+.graph-name { color: var(--color-ink); font-size: 1.4375rem; font-weight: var(--weight-medium); line-height: 32px; letter-spacing: -0.025em; }
+.graph-name a { color: inherit; text-decoration: none; }
+.graph-name a::after { content: ""; position: absolute; inset: 0; }
+.graph-role { margin-left: var(--space-xs); color: var(--note-ink); font-family: var(--font-hand); font-size: 1.4rem; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+.graph-desc { color: var(--color-muted); font-size: var(--text-body); line-height: 1.55; }
+.graph-facts { display: flex; flex-wrap: wrap; gap: 2px var(--space-md); padding-top: 6px; color: var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-medium); }
+.graph-star { display: inline-block; width: 13px; height: 13px; margin-right: 5px; vertical-align: -1.5px; fill: var(--mark-ink); }
+.graph-row > .graph-when { grid-area: 1 / 2; color: var(--color-muted); font-size: var(--text-sm); line-height: 34px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.graph-curve { position: absolute; top: 0; left: 0; overflow: visible; fill: none; stroke: var(--mark-ink); stroke-width: 1.75; pointer-events: none; }
+.graph-curve circle { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2; }
+.graph-curve .theirs { stroke: var(--graph-quiet); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.graph { margin-top: var(--space-sm); --graph-quiet: light-dark(#a8a49d, #6d6963); }
+.graph-head .graph-curve { stroke: var(--color-ink); stroke-width: 1.5; }
+/* a squared tag like git's branch names; its words line up with the names below, and the line runs into its edge */
+.graph-label { position: relative; margin-left: -10px; padding: 4px 10px; border-radius: 3px; background: light-dark(#1a7f4b, #5cc48d); color: light-dark(#ffffff, #0b0b0c); line-height: 1.4; }
+.is-fork .graph-label { background: var(--color-paper-3); color: var(--color-ink); }
+.is-mine::after { content: ""; position: absolute; top: 26px; left: -2px; width: 16px; height: 16px; border-radius: 50%; background: var(--mark-ink); }
+.graph-head.is-fork .graph-curve { stroke: var(--graph-quiet); }
+.is-small { padding-top: 0; padding-bottom: 0; }
+.is-small::before { left: 23.25px; background: var(--graph-quiet); }
+.is-small:last-child::before { bottom: auto; height: 20px; }
+.is-small::after { content: ""; position: absolute; top: 15.5px; left: 19.5px; width: 9px; height: 9px; box-sizing: border-box; border: 1.5px solid var(--graph-quiet); border-radius: 50%; background: var(--color-paper); }
+.is-small { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-sm); }
+.is-small .graph-name { font-size: var(--text-body); line-height: 40px; letter-spacing: -0.01em; }
+.is-small .graph-desc { grid-column: 2; font-size: var(--text-sm); line-height: 40px; }
+.is-small > .graph-when { grid-area: 1 / 3; line-height: 40px; }
+.graph-more { position: relative; z-index: 1; margin-left: var(--space-2xs); color: var(--color-ink); text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .graph-row:hover .graph-name a { text-decoration: underline; text-decoration-color: var(--mark-ink); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
 }
-.pill .icon-arrow { width: 11px; height: 11px; }
-.pill:hover { border-color: var(--color-ink); color: var(--color-ink); }
-
-/* open source: a card per community, the role written by hand */
-.oss { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
-.oss-card { gap: var(--space-2xs); padding: var(--space-md); }
-.oss-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); margin-bottom: var(--space-xs); }
-.oss-top img { width: 28px; height: 28px; border-radius: 6px; }
-.oss-role { color: var(--note-ink); font-family: var(--font-hand); font-size: 1.3rem; font-weight: 600; line-height: 1; }
-.oss-org { color: var(--color-ink); font-weight: var(--weight-strong); }
-.oss-desc { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.55; }
+@media (max-width: 40rem) {   /* big rows: the date joins the facts; small ones: the words drop under the name */
+  .graph-head, .graph-row { padding-left: 56px; }
+  .graph-row { column-gap: 0; padding-bottom: 28px; }
+  .graph-row > .graph-when { grid-area: auto / 1; line-height: 1.55; }
+  .graph-role { display: block; margin-left: 0; line-height: 1.1; }
+  .is-small { grid-template-columns: minmax(0, 1fr) auto; padding-bottom: 14px; }
+  .is-small .graph-desc { grid-column: 1 / -1; margin-top: -6px; line-height: 1.5; }
+  .is-small > .graph-when { grid-area: 1 / 2; line-height: 40px; }
+}
 
 /* talks: a watchlist; thumbnails stay quiet until you reach for one */
 .reel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
@@ -520,7 +557,7 @@ html:active-view-transition-type(page-turn)::view-transition-new(root) { animati
   .talk:hover .talk-play { opacity: 1; scale: 1; }
 }
 @media (max-width: 40rem) {
-  .tiles, .oss, .reel { grid-template-columns: minmax(0, 1fr); }
+  .reel { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* home: where I've worked, a git-style line with a stop for each place, and what I'm building now as a branch off it */

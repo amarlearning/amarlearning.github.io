@@ -1,6 +1,7 @@
 {{- /* each page loads only the scripts it uses, bundled from assets/js */ -}}
 {{- $names := slice "theme" -}}
 {{- if or .IsHome (eq .Kind "404") }}{{ $names = $names | append "garland" }}{{ end -}}
+{{- if .IsHome }}{{ $names = $names | append "panels" }}{{ end -}}
 {{- if eq .Kind "404" }}{{ $names = $names | append "bee" }}{{ end -}}
 {{- if and .IsPage (eq .Type "blog") }}{{ $names = $names | append "post" "lightbox" }}{{ end -}}
 {{- if eq .Type "talks" }}{{ $names = $names | append "lightbox" }}{{ end -}}

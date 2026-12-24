@@ -1,0 +1,9 @@
+{{- /* Current stars and forks for a repo, asked from GitHub at build time. Takes a dict with repo ("owner/name") and the stars and forks to fall back on
+  when GitHub can't be reached. HUGO_GITHUB_TOKEN is set by the deploy workflow, for its higher rate limit. */ -}}
+{{- $out := dict "stars" (.stars | default 0) "forks" (.forks | default 0) -}}
+{{- $headers := dict "Accept" "application/vnd.github+json" -}}
+{{- with os.Getenv "HUGO_GITHUB_TOKEN" }}{{ $headers = merge $headers (dict "Authorization" (printf "Bearer %s" .)) }}{{ end -}}
+{{- with try (resources.GetRemote (printf "https://api.github.com/repos/%s" .repo) (dict "headers" $headers)) -}}
+  {{- if not .Err }}{{ with .Value }}{{ with . | transform.Unmarshal }}{{ with .stargazers_count }}{{ $out = merge $out (dict "stars" (int .)) }}{{ end }}{{ with .forks_count }}{{ $out = merge $out (dict "forks" (int .)) }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

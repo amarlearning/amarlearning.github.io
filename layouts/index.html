@@ -30,15 +30,17 @@
 
 <section class="block" aria-labelledby="projects">
     <h2 class="block-head" id="projects">Projects</h2>
-    <div class="tiles">
-    {{ range first 4 hugo.Data.projects }}
+    {{- /* four panels, one open at a time (assets/js/panels.js) */}}
+    <div class="panels">
+    {{ range $i, $p := where hugo.Data.projects "home" true }}
     {{ $url := (index .links 0).url }}
     {{ range .links }}{{ if eq .name "demo" }}{{ $url = .url }}{{ end }}{{ end }}
-        <a class="card tile" href="{{ $url }}" target="_blank" rel="noopener noreferrer">
-            {{ partial "project-art.html" .title }}
-            <span class="tile-body">
-                <span class="tile-head"><span class="tile-title">{{ .title }}</span>{{ partial "icon-arrow.html" . }}</span>
-                <span class="tile-desc">{{ .short | default .description }}</span>
+        <a class="panel{{ if eq $i 0 }} is-open{{ end }}" href="{{ $url }}" target="_blank" rel="noopener noreferrer">
+            <span class="panel-tab" aria-hidden="true">{{ .title }}</span>
+            <span class="panel-body">
+                {{ partial "project-art.html" .title }}
+                <span class="panel-name">{{ .title }}{{ partial "icon-arrow.html" . }}</span>
+                <span class="panel-desc">{{ .short | default .description }}</span>
             </span>
         </a>
     {{ end }}

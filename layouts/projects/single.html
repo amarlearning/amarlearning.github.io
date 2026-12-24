@@ -4,44 +4,50 @@
     {{ .Content }}
 </div>
 
-{{- /* open source: one card per community, your role written by hand */}}
-<section class="block" aria-labelledby="oss">
-    <h2 class="block-head" id="oss">Open source</h2>
-    <div class="oss">
+{{- /* one commit graph in three parts: work merged into other projects curves off the line and joins theirs, my own repos sit on it,
+  and the smaller repos leave on a grey side branch. Each heading is tied to the line where its part begins. Each name's link covers its row */}}
+<div class="graph">
+    <h2 class="graph-head"><svg class="graph-curve" width="46" height="72" aria-hidden="true"><path d="M56 36H30C14 36 6 46 6 72"/></svg><span class="graph-label">Merged into other people’s projects</span></h2>
+    <ul>
     {{ range hugo.Data.oss }}
-        <a class="oss-card card" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
-            <span class="oss-top">
-                {{ with .logo }}<img src="{{ printf "images/logos/%s" . | relURL }}" alt="" width="28" height="28" loading="lazy">{{ end }}
-                <span class="oss-role">{{ .role }}</span>
-            </span>
-            <span class="oss-org">{{ .organization }}</span>
-            <span class="oss-desc">{{ .description }}</span>
-        </a>
+        {{ $gh := partialCached "github-repo.html" . .repo }}
+        <li class="graph-row is-merge">
+            <svg class="graph-curve" width="46" height="96" aria-hidden="true"><path class="theirs" d="M36 0V68"/><path d="M6 96C6 52 14 34 30 34"/><circle cx="36" cy="34" r="6"/></svg>
+            <h3 class="graph-name"><a href="https://github.com/{{ .repo }}" target="_blank" rel="noopener noreferrer">{{ .title | default .organization }}</a> <span class="graph-role">{{ .role }}</span></h3>
+            <p class="graph-desc">{{ .description }}</p>
+            <p class="graph-facts"><span>{{ .merged }} pull requests merged</span><span>{{ partial "stars.html" $gh.stars }} <span class="visually-hidden">stars</span> on the project</span></p>
+            <span class="graph-when">{{ .years }}</span>
+        </li>
     {{ end }}
-    </div>
-</section>
+    </ul>
 
-{{- /* tiles: the newest spans the top, the rest pair up; the title's link covers the whole tile, the links sit above it */}}
-<section class="block" aria-labelledby="built">
-    <h2 class="block-head" id="built">Projects</h2>
-    <div class="tiles">
-    {{ range $i, $p := hugo.Data.projects }}
+    <h2 class="graph-head"><svg class="graph-curve" width="46" height="72" aria-hidden="true"><path d="M56 36H30C14 36 6 46 6 72"/></svg><span class="graph-label">Notable projects</span></h2>
+    <ul>
+    {{ range where hugo.Data.projects "highlight" true }}
         {{ $url := (index .links 0).url }}
-        {{ range .links }}{{ if eq .name "demo" }}{{ $url = .url }}{{ end }}{{ end }}
-        <article class="card tile{{ if eq $i 0 }} tile-lead{{ end }}">
-            {{ partial "project-art.html" .title }}
-            <div class="tile-body">
-                <div class="tile-head">
-                    <h3 class="tile-title"><a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a></h3>
-                    {{ with .note }}<span class="tile-note">{{ . }}</span>{{ end }}
-                </div>
-                <p class="tile-desc">{{ .description }}</p>
-                <div class="tile-links">
-                    {{ range .links }}<a class="pill" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }} {{ partial "icon-arrow.html" . }}</a>{{ end }}
-                </div>
-            </div>
-        </article>
+        <li class="graph-row is-mine">
+            <h3 class="graph-name"><a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a></h3>
+            <p class="graph-desc">{{ .short | default .description }}</p>
+            <p class="graph-facts">
+                {{- if strings.HasPrefix $url "https://github.com/" }}
+                {{- $gh := partial "github-repo.html" (merge . (dict "repo" (strings.TrimPrefix "https://github.com/" $url))) -}}
+                <span>{{ partial "stars.html" $gh.stars }} stars</span>{{ if not .note }}<span>{{ $gh.forks }} forks</span>{{ end }}
+                {{- end }}{{ with .note }}<span>{{ . }}</span>{{ end -}}
+            </p>
+            <span class="graph-when">{{ .when }}</span>
+        </li>
     {{ end }}
-    </div>
-</section>
+    </ul>
+
+    <h2 class="graph-head is-fork"><svg class="graph-curve" width="46" height="72" aria-hidden="true"><path d="M6 0V14C6 44 24 34 24 72M56 36H42C30 36 24 46 24 72"/></svg><span class="graph-label">Other repos</span></h2>
+    <ul>
+    {{ range hugo.Data.projects }}{{ if not .highlight }}
+        <li class="graph-row is-small">
+            <h3 class="graph-name"><a href="{{ (index .links 0).url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a></h3>
+            <p class="graph-desc">{{ .short | default .description }}{{ range after 1 .links }} <a class="graph-more" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>{{ end }}</p>
+            <span class="graph-when">{{ .when }}</span>
+        </li>
+    {{ end }}{{ end }}
+    </ul>
+</div>
 {{ end }}

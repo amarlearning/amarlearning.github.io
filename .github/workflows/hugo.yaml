@@ -31,6 +31,8 @@ jobs:
 
       - name: Build with Hugo
         run: hugo
+        env:
+          HUGO_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # to read star counts for the Projects page
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
