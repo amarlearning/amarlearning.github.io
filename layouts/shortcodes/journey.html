@@ -1,10 +1,12 @@
-{{- /* home page: where Amar has worked, as a line drawn left to right (data/journey.yaml); styles in site.css (.journey) */ -}}
-<ol class="journey" aria-label="Where I've worked">
-{{- range $i, $s := .Site.Data.journey }}
-  <li class="stop{{ if eq .when "now" }} is-now{{ end }}" style="--i:{{ $i }}">
-    <span class="stop-name">{{ .name }}</span>
+{{- /* home page: where Amar has worked, as a git-style line with what he's building now branching off it (data/journey.yaml); styles in site.css (.journey) */ -}}
+<ol class="journey" aria-label="Where I've worked, and what I'm building now">
+{{- range $i, $s := hugo.Data.journey }}
+  <li class="stop{{ if eq .when "now" }} is-now{{ end }}{{ if .branch }} is-branch{{ end }}" style="--i:{{ $i }}">
+    {{- if .branch }}
+    <svg class="stop-fork" viewBox="0 0 30 30" preserveAspectRatio="none" aria-hidden="true"><path class="fork-wide" d="M0 0C18 0 10 30 30 30"/><path class="fork-tall" d="M0 0C0 20 8 30 30 30"/></svg>
+    {{- end }}
+    <span class="stop-name">{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $s.name }}</a>{{ else }}{{ .name }}{{ end }}</span>
     <span class="stop-when">{{ .when }}</span>
-    <span class="stop-what">{{ .what }}</span>
   </li>
 {{- end }}
 </ol>

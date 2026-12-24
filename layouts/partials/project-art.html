@@ -1,41 +1,44 @@
-{{- /* The coloured top of a project tile: a pen drawing of what the project does, on one of five tones picked by position.
-  Takes (dict "title" .title "i" $i). Unknown projects get a dot grid; add a branch below to draw one for them.
-  pathLength="1" lets the CSS redraw each stroke on hover. */ -}}
-{{- $slug := urlize .title -}}
-<span class="tile-art tone-{{ mod .i 5 }}" aria-hidden="true">
-<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
-{{- if eq $slug "lore" }}
-  <path pathLength="1" d="M16 86H224"/>
-  <circle pathLength="1" cx="52" cy="86" r="6"/><circle pathLength="1" cx="104" cy="86" r="6"/><circle pathLength="1" cx="156" cy="86" r="6"/><circle pathLength="1" cx="204" cy="86" r="6"/>
-  <path pathLength="1" d="M104 80V60M74 24h60a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H74a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4ZM82 36h44M82 46h28"/>
-  <path pathLength="1" d="M204 80V66M184 36h40a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4h-40a4 4 0 0 1-4-4V40a4 4 0 0 1 4-4ZM190 46h30M190 55h18"/>
-{{- else if eq $slug "blogsplain" }}
-  <path pathLength="1" d="M28 16h48a4 4 0 0 1 4 4v80a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4ZM34 30h36M34 40h40M34 50h32M34 60h40M34 70h36M34 80h28M34 90h38"/>
-  <path pathLength="1" d="M94 60h28M114 52l8 8-8 8"/>
-  <path pathLength="1" d="M142 16h76a4 4 0 0 1 4 4v80a4 4 0 0 1-4 4h-76a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4Z"/>
-  <path pathLength="1" d="M150 30h20v14h-20ZM190 30h20v14h-20ZM170 62h20v14h-20ZM170 37h20M160 44l14 18M200 44l-14 18"/>
-  <circle pathLength="1" cx="164" cy="92" r="3"/><circle pathLength="1" cx="180" cy="92" r="3"/><circle pathLength="1" cx="196" cy="92" r="3"/>
-  <path pathLength="1" d="M167 92h10M183 92h10"/>
-{{- else if eq $slug "uv-bundler" }}
-  <path pathLength="1" d="M110 14l40 20-40 20-40-20ZM70 34v44l40 20V54M150 34v44l-40 20M90 24l40 20"/>
-  <circle pathLength="1" cx="190" cy="74" r="20"/><circle pathLength="1" cx="190" cy="74" r="5"/>
-  <path pathLength="1" d="M190 54v15M190 79v15M170 74h15M195 74h15"/>
-  <path pathLength="1" d="M28 74h26M46 66l8 8-8 8"/>
-{{- else if eq $slug "spot-optimizer" }}
-  <path pathLength="1" d="M24 18v82h200"/>
-  <path pathLength="1" d="M24 34l26-6 24 20 24-6 24 22 26-6 26 24 28-4"/>
-  <circle pathLength="1" cx="176" cy="84" r="6"/>
-  <path class="no-draw" d="M24 84h200" stroke-dasharray="3 6" stroke-width="1.2"/>
-{{- else if eq $slug "geohashviz" }}
-  <g fill="currentColor" stroke="none" opacity=".22"><rect x="102" y="40" width="24" height="24"/><rect x="126" y="40" width="24" height="24"/><rect x="126" y="64" width="24" height="24"/><rect x="150" y="64" width="24" height="24"/><rect x="78" y="16" width="24" height="24"/></g>
-  <path pathLength="1" d="M30 16h192M30 40h192M30 64h192M30 88h192M30 112h192"/>
-  <path pathLength="1" d="M30 16v96M54 16v96M78 16v96M102 16v96M126 16v96M150 16v96M174 16v96M198 16v96M222 16v96"/>
-{{- else if eq $slug "chat-rooms" }}
-  <path pathLength="1" d="M36 18h80a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H70L52 82V68H36a10 10 0 0 1-10-10V28a10 10 0 0 1 10-10ZM44 36h64M44 48h40"/>
-  <path pathLength="1" d="M138 54h62a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-8v14l-16-14h-38a10 10 0 0 1-10-10V64a10 10 0 0 1 10-10Z"/>
-  <circle pathLength="1" cx="156" cy="77" r="2.5"/><circle pathLength="1" cx="169" cy="77" r="2.5"/><circle pathLength="1" cx="182" cy="77" r="2.5"/>
+{{- /* The top of a project tile: a pen drawing of what the project does. Ink lines, with the coral pen (class "hot") on the one part that matters.
+  Takes the project's title. Every drawing sits in the same box, x 38–202 and y 26–94, centred on 120,60, so they all share size and margins.
+  Unknown projects get a dot grid; add a branch below to draw one for them. pathLength="1" lets the CSS redraw each stroke on hover. */ -}}
+{{- $slug := urlize . -}}
+<span class="tile-art" aria-hidden="true">
+<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+{{- if eq $slug "blogsplain" }}{{/* a page of text becomes a diagram */}}
+  <rect pathLength="1" x="38" y="26" width="48" height="68" rx="5"/>
+  <path pathLength="1" d="M48 40H66M48 50H76M48 60H76M48 70H76M48 80H66"/>
+  <path pathLength="1" d="M98 60H122M115 53L122 60L115 67"/>
+  <rect pathLength="1" x="134" y="26" width="68" height="68" rx="5"/>
+  <path pathLength="1" d="M144 38H160V50H144ZM176 38H192V50H176ZM160 44H176M152 50V76H160M184 50V76H176"/>
+  <rect class="hot fill" x="160" y="70" width="16" height="12"/>
+{{- else if eq $slug "lore" }}{{/* the reason, pinned to its commit */}}
+  <path pathLength="1" d="M38 89H49M59 89H93M103 89H137M147 89H181M191 89H202"/>
+  <circle pathLength="1" cx="54" cy="89" r="5"/><circle pathLength="1" cx="98" cy="89" r="5"/><circle pathLength="1" cx="186" cy="89" r="5"/>
+  <rect pathLength="1" x="72" y="26" width="96" height="40" rx="5"/>
+  <path pathLength="1" d="M84 40H156M84 52H132M142 66V84"/>
+  <circle class="hot fill" cx="142" cy="89" r="5"/>
+{{- else if eq $slug "uv-bundler" }}{{/* anything in, one sealed package out */}}
+  <path pathLength="1" d="M38 60H66M59 53L66 60L59 67"/>
+  <path pathLength="1" d="M120 26L154 43V77L120 94L86 77V43ZM86 43L120 60L154 43M120 60V94"/>
+  <path class="hot" pathLength="1" d="M103 34.5L137 51.5V64"/>
+  <path pathLength="1" d="M174 60H202M195 53L202 60L195 67"/>
+{{- else if eq $slug "spot-optimizer" }}{{/* the price wanders; the low is the pick */}}
+  <path pathLength="1" d="M38 26V94H202"/>
+  <path stroke-dasharray="2 5" stroke-width="1.25" opacity=".6" d="M46 76H202"/>
+  <path pathLength="1" d="M50 34L70 46L90 40L110 58L130 52L154 76L176 60L202 66"/>
+  <circle class="hot fill" cx="154" cy="76" r="5"/>
+{{- else if eq $slug "geohashviz" }}{{/* one geohash cell and its neighbours */}}
+  <path fill="currentColor" stroke="none" opacity=".12" d="M94.5 26H145.5V77H94.5Z"/>
+  <path pathLength="1" d="M43.5 26H196.5M43.5 43H196.5M43.5 60H196.5M43.5 77H196.5M43.5 94H196.5"/>
+  <path pathLength="1" d="M43.5 26V94M60.5 26V94M77.5 26V94M94.5 26V94M111.5 26V94M128.5 26V94M145.5 26V94M162.5 26V94M179.5 26V94M196.5 26V94"/>
+  <rect class="hot fill" x="111.5" y="43" width="17" height="17"/>
+{{- else if eq $slug "chat-rooms" }}{{/* a message, and someone typing back */}}
+  <path pathLength="1" d="M43 26H113A5 5 0 0 1 118 31V57A5 5 0 0 1 113 62H64L54 71V62H43A5 5 0 0 1 38 57V31A5 5 0 0 1 43 26Z"/>
+  <path pathLength="1" d="M50 39H106M50 49H84"/>
+  <path pathLength="1" d="M127 49H197A5 5 0 0 1 202 54V80A5 5 0 0 1 197 85H186V94L176 85H127A5 5 0 0 1 122 80V54A5 5 0 0 1 127 49Z"/>
+  <g class="hot fill"><circle cx="150" cy="67" r="2"/><circle cx="162" cy="67" r="2"/><circle cx="174" cy="67" r="2"/></g>
 {{- else }}
-  <g fill="currentColor" stroke="none" opacity=".5">{{ range $y := seq 24 24 96 }}{{ range $x := seq 32 22 208 }}<circle cx="{{ $x }}" cy="{{ $y }}" r="2"/>{{ end }}{{ end }}</g>
+  <g fill="currentColor" stroke="none" opacity=".5">{{ range $y := seq 27 22 93 }}{{ range $x := seq 43 22 197 }}<circle cx="{{ $x }}" cy="{{ $y }}" r="2"/>{{ end }}{{ end }}</g>
 {{- end }}
 </svg>
 </span>

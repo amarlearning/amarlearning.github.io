@@ -1,4 +1,4 @@
-<pre class="footer-art" aria-hidden="true"></pre>
+{{ if or .IsHome (eq .Kind "404") }}<pre class="footer-art" aria-hidden="true"></pre>{{ end }}
 <div class="footer-meta">
   <span>© {{ now.Format "2006" }} Amar Prakash Pandey</span>
   <span class="footer-links">

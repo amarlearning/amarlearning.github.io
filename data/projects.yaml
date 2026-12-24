@@ -25,8 +25,8 @@
 - title: Spot Optimizer
   icon: 💸
   short: Picks the cheapest stable AWS Spot instances
-  note: 11k+ downloads
-  description: Tool to optimize AWS Spot Instance usage, reducing cloud costs through automated instance management and dynamic scaling.
+  note: 13k+ downloads
+  description: Python library that picks the most stable, cost-effective AWS Spot instances for the cores, memory, region and architecture you need.
   links:
     - name: code
       url: https://github.com/amarlearning/spot-optimizer

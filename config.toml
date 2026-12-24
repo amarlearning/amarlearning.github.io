@@ -1,5 +1,5 @@
 baseURL = 'https://amarpandey.me/'
-languageCode = 'en-US'
+locale = 'en-US'
 title = "Amar’s space: data, open source & side quests"
 theme = 'hugo-bearblog'
 
@@ -8,7 +8,7 @@ enableRobotsTXT = true
 
 [params]
   author = "Amar Prakash Pandey"
-  Description = "Amar Prakash Pandey, senior data engineer at Citi working on Spark and data platforms. Apache Airflow contributor and former CRI-O and DuckDuckGo maintainer."
+  Description = "Amar Prakash Pandey, senior data engineer at Citi working on Spark and data platforms. Apache Airflow and DuckDuckGo contributor, former CRI-O maintainer."
   images = ["images/og-card.jpg"]
   hideMadeWithLine = true
   favicon = "favicon/favicon.png"

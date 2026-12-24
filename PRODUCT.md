@@ -15,11 +15,11 @@ web
 
 ## Product Purpose
 
-Personal site for Amar Prakash Pandey (amarpandey.me): an introduction, a list of projects and open-source work, a curated list of engineering talks, a blog, and a résumé. Success means a visitor understands his work in seconds and reads or follows a link (GitHub, a post, Litmus, the résumé).
+Personal site for Amar Prakash Pandey (amarpandey.me): an introduction, a list of projects and open-source work, a curated list of engineering talks, a blog, and a résumé. Success means a visitor understands his work in seconds and reads or follows a link (GitHub, a post, HNPeek, the résumé).
 
 ## Positioning
 
-A working data engineer's own notebook: real production fixes (Spark jobs cut by up to 90%), tools built from real annoyances (spot-optimizer 11k+ downloads, uv-bundler, Lore), and maintainer history (Apache Airflow, CRI-O, DuckDuckGo, GSoC).
+A working data engineer's own notebook: real production fixes (Spark jobs cut by up to 90%), tools built from real annoyances (spot-optimizer 13k+ downloads, uv-bundler, Lore), and open-source history (CRI-O maintainer; Apache Airflow, DuckDuckGo and GSoC contributor).
 
 ## Capabilities and Constraints
 
@@ -34,8 +34,8 @@ A working data engineer's own notebook: real production fixes (Spark jobs cut by
 
 ## Evidence on Hand
 
-- Real numbers in the copy: 8+ years, up to 90% resource cut, 11k+ downloads for spot-optimizer.
-- Featured product: Litmus (litmus.amarpandey.me) with `static/images/litmus.svg`.
+- Real numbers in the copy: 9+ years, up to 90% resource cut, 13k+ downloads for spot-optimizer.
+- Featured product: HNPeek (hnpeek.com) with `static/images/hnpeek.svg`.
 - No testimonials, logos or press: do not add any.
 
 ## Product Principles

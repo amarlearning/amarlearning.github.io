@@ -7,39 +7,35 @@
 <section class="block" aria-labelledby="building">
     <h2 class="block-head" id="building">Currently building</h2>
     <article class="feature">
-        {{- /* a sketch of what Litmus does: a small design on a canvas, each box getting its verdict */}}
-        <svg class="litmus-sketch" viewBox="0 0 220 72" aria-hidden="true">
-            <path class="wire" d="M38 36H50M86 36L102 16M86 36L102 56M138 16L162 36M138 56L162 36"/>
-            <path class="wire" d="M46 33L50 36L46 39M98.5 15.5L102 16L101.5 19.5M98.5 56.5L102 56L101.5 52.5M158 33L162 36L158 38.5"/>
-            <rect class="box" x="4" y="26" width="34" height="20" rx="3"/>
-            <rect class="box" x="50" y="26" width="36" height="20" rx="3"/>
-            <rect class="box" x="102" y="6" width="36" height="20" rx="3"/>
-            <rect class="box" x="102" y="46" width="36" height="20" rx="3"/>
-            <path class="box" d="M162 29c0-3 20-3 20 0v14c0 3-20 3-20 0zM162 29c0 3 20 3 20 0"/>
-            <path class="scrawl" d="M10 36h22M56 36h24M108 16h24M108 56h24M166 38h12"/>
-            <circle class="verdict ok" cx="86" cy="26" r="4"/>
-            <circle class="verdict ok" cx="138" cy="6" r="4"/>
-            <circle class="verdict over" cx="138" cy="46" r="4"/>
-            <circle class="verdict break" cx="182" cy="28" r="4"/>
+        {{- /* a sketch of what HNPeek does: a comment thread you can follow, with the good reply picked out */}}
+        <svg class="feature-sketch" viewBox="0 0 220 72" aria-hidden="true">
+            <path class="wire" d="M12 21V36H38M48 45V60H74"/>
+            <rect class="box" x="26" y="3" width="124" height="18" rx="5"/>
+            <rect class="box best" x="62" y="27" width="150" height="18" rx="5"/>
+            <rect class="box" x="98" y="51" width="96" height="18" rx="5"/>
+            <path class="scrawl" d="M34 12h104M70 36h132M106 60h76"/>
+            <circle class="who" cx="12" cy="12" r="7"/>
+            <circle class="who best" cx="48" cy="36" r="7"/>
+            <circle class="who" cx="84" cy="60" r="7"/>
         </svg>
         <div class="feature-head">
-            <img src="{{ "images/litmus.svg" | relURL }}" alt="" width="36" height="36">
-            <h3 class="feature-title">Litmus</h3>
+            <img src="{{ "images/hnpeek.svg" | relURL }}" alt="" width="36" height="36">
+            <h3 class="feature-title">HNPeek</h3>
         </div>
-        <p>System design practice that judges your decisions, not your diagram. Each problem gives you real requirements and an empty canvas. Every box you add gets a verdict: right-sized, overkill, or about to break, with the reason why.</p>
-        <p>Pass, and a Deep Dive raises the bar, just like an interviewer would: more traffic, users worldwide, a database node that dies. Your design has to keep up. Stuck? Get a hint first, then watch the reference design built box by box.</p>
-        <a class="button" href="https://litmus.amarpandey.me" target="_blank" rel="noopener noreferrer">Try Litmus {{ partial "icon-arrow.html" . }}</a>
+        <p>Didn't read the article, went straight to the comments? Same. HNPeek is a Hacker News reader that puts the comments first: the top ones sit right under each story, and long threads collapse so you can follow them.</p>
+        <p>Dissected takes the biggest threads and turns each into a map, one dot per comment, with the main arguments picked out with the help of AI and shown in the commenters' own words. HN Rewind goes back through the best threads since 2007.</p>
+        <a class="button" href="https://hnpeek.com" target="_blank" rel="noopener noreferrer">Try HNPeek {{ partial "icon-arrow.html" . }}</a>
     </article>
 </section>
 
-<section class="block" aria-labelledby="work">
-    <h2 class="block-head" id="work">Work</h2>
+<section class="block" aria-labelledby="projects">
+    <h2 class="block-head" id="projects">Projects</h2>
     <div class="tiles">
-    {{ range $i, $p := first 4 .Site.Data.projects }}
+    {{ range first 4 hugo.Data.projects }}
     {{ $url := (index .links 0).url }}
     {{ range .links }}{{ if eq .name "demo" }}{{ $url = .url }}{{ end }}{{ end }}
-        <a class="tile" href="{{ $url }}" target="_blank" rel="noopener noreferrer">
-            {{ partial "project-art.html" (dict "title" .title "i" $i) }}
+        <a class="card tile" href="{{ $url }}" target="_blank" rel="noopener noreferrer">
+            {{ partial "project-art.html" .title }}
             <span class="tile-body">
                 <span class="tile-head"><span class="tile-title">{{ .title }}</span>{{ partial "icon-arrow.html" . }}</span>
                 <span class="tile-desc">{{ .short | default .description }}</span>

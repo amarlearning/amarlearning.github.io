@@ -24,7 +24,7 @@
 {{ with $near }}
 <nav class="read-next" aria-label="More posts">
   {{ range sort . "Date" "asc" }}
-  <a class="next-card" href="{{ .RelPermalink }}">
+  <a class="next-card card" href="{{ .RelPermalink }}">
     <span class="next-label">{{ if .Date.After $here.Date }}Newer post →{{ else }}← Older post{{ end }}</span>
     <span class="next-title">{{ .Title }}</span>
     <span class="next-meta">{{ .ReadingTime }} min read</span>
@@ -44,7 +44,7 @@
 </div>
 {{ if not .Params.noComments }}
 <section class="comments">
-  <h2>Comments</h2>
+  <h2 class="block-head">Comments</h2>
   {{ partial "comments.html" . }}
 </section>
 {{ end }}
