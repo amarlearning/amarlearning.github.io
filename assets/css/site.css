@@ -288,7 +288,7 @@ a:hover > .icon-arrow, a:hover .panel-name .icon-arrow { transform: translate(1p
 
 /* sizes are in the drawing's own 624px-wide units: the line, the stops and the scenes have to agree */
 .trail {
-  --pen: light-dark(#3b352e, #e4ddd2); --scene-brew: light-dark(#8a4a2c, #b9714b); --scene-tint: light-dark(#ffe3d0, #4a2a1f);
+  --pen: light-dark(#3b352e, #e4ddd2); --scene-brew: light-dark(#6b341a, #a85b34); --scene-tint: light-dark(#e6e4df, #2c2b29);
   position: relative; margin: 56px 0 0;
 }
 .trail-line { position: absolute; top: 0; left: 0; width: 100%; overflow: visible; pointer-events: none; }
@@ -332,10 +332,24 @@ a:hover > .icon-arrow, a:hover .panel-name .icon-arrow { transform: translate(1p
 .trail-stops li:nth-child(2) { --note-ink: var(--pen-green); }
 .trail-stops li:nth-child(3) { --note-ink: var(--pen-blue); }
 .trail-stops li:nth-child(4) { --note-ink: var(--pen-purple); }
-.trail-loop:nth-of-type(1) .scene { --note-ink: var(--pen-green); --mark-ink: var(--pen-green); }
-.trail-loop:nth-of-type(2) .scene { --note-ink: var(--pen-amber); --mark-ink: var(--pen-amber); }
-.trail-loop:nth-of-type(3) .scene { --note-ink: var(--pen-purple); --mark-ink: var(--pen-purple); }
-.trail-loop:nth-of-type(4) .scene { --note-ink: var(--pen-blue); --mark-ink: var(--pen-blue); }
+.trail-loop:nth-of-type(1) .scene {
+  --note-ink: var(--pen-green); --mark-ink: var(--pen-green);
+  --mtn-top: light-dark(#8eabbe, #344d5e); --mtn-mid: light-dark(#b9d0d6, #273c47); --mtn-bot: light-dark(#d8e6e2, #1c2c33);
+}
+.trail-loop:nth-of-type(2) .scene {
+  --note-ink: var(--pen-amber); --mark-ink: var(--pen-amber);
+  --scene-tint: light-dark(#f2e2c8, #6b5844); --steel-hi: light-dark(#dde4eb, #586573); --steel-lo: light-dark(#a9b7c4, #333c47);
+}
+.trail-loop:nth-of-type(3) .scene {
+  --note-ink: var(--pen-purple); --mark-ink: var(--pen-purple);
+  --ufo-hi: light-dark(#dce5f0, #78889e); --ufo-lo: light-dark(#8d9eb5, #3a4659);
+  --beam-hi: light-dark(#8b5cf6, #a78bfa); --beam-lo: light-dark(#38bdf8, #38bdf8);
+}
+.trail-loop:nth-of-type(4) .scene {
+  --note-ink: var(--pen-blue); --mark-ink: var(--pen-blue);
+  --emit-hi: light-dark(#93c5fd, #60a5fa); --emit-lo: light-dark(#3b82f6, #1d4ed8);
+}
+.trail-loop:nth-of-type(5) .scene { --scene-tint: light-dark(#2e6fb3, #255a94); }
 
 /* the one label you can press: a speech bubble over the observer */
 .trail-look {
@@ -386,20 +400,32 @@ a:hover > .icon-arrow, a:hover .panel-name .icon-arrow { transform: translate(1p
 .scene .ink, .scene .soft, .scene .ring, .scene .stream { vector-effect: non-scaling-stroke; }
 .scene .ink { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .scene .ink.fine { stroke-width: 1.1; }
-.scene .ink.snow, .scene .paper { fill: var(--color-paper); }
+.scene .paper { fill: var(--color-paper); }
+.scene .ink.snow { fill: light-dark(#ffffff, #dce8f0); stroke: light-dark(currentColor, #3a5060); }
 .scene .ink.wall { stroke-width: 2.4; }
 .scene .soft { fill: none; stroke: light-dark(#b9ae9c, #6f675c); stroke-width: 1.4; stroke-linecap: round; }
+.is-hills .scene .soft { stroke: light-dark(#94a8b8, #4c5d6b); }
 .scene .wash, .scene .ink.tint { fill: var(--scene-tint); }
+.scene .ink.pine-base { fill: light-dark(#3b7d54, #1e5235); }
+.scene .ink.pine { fill: light-dark(#56a36f, #2e734b); }
+.scene .ink.tent { fill: light-dark(#f0be4a, #b08223); }
+.scene .ink.tent-door { fill: light-dark(#3d4f47, #17211d); }
+.scene .ink.wood { fill: light-dark(#c48b5c, #7a4d2b); }
+.scene .ink.brass { fill: light-dark(#e5b35e, #c48f3b); }
+.scene .ink.mug { fill: light-dark(#5b8fa3, #356375); }
+.scene .ink.paddle { fill: light-dark(#d93b3b, #b32d2d); }
 .scene .dot, .scene .star { fill: currentColor; }
 .scene .fringes, .scene .bands { fill: var(--mark-ink); }
 .scene .flag, .scene .light, .scene .ball { fill: var(--mark-ink); stroke: none; }
-.scene .flag { stroke: var(--mark-ink); }
+.scene .flag { fill: light-dark(#d93829, #f26852); stroke: light-dark(#d93829, #f26852); }
+.scene .light { fill: light-dark(#06b6d4, #5eead4); }
+.scene .ball { fill: light-dark(#ea580c, #fb923c); }
 .scene .stream { fill: none; stroke: var(--mark-ink); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 3 5; animation: scene-flow 0.8s linear infinite; }
 .scene .brew { fill: var(--scene-brew); opacity: 0.85; transform-box: fill-box; transform-origin: bottom; animation: scene-fill 6s var(--ease-in-out) infinite; }
 .scene .drip { fill: var(--scene-brew); animation: scene-drip 0.9s ease-in infinite; }
 .scene .drift { animation: scene-drift 6s var(--ease-in-out) infinite alternate; }
 .scene .flag { transform-box: fill-box; transform-origin: left center; animation: scene-wave 1.4s var(--ease-in-out) infinite alternate; }
-.scene .ring { fill: none; stroke: currentColor; stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: scene-ring 2.4s linear infinite; }
+.scene .ring { fill: none; stroke: light-dark(#3b82f6, #60a5fa); stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: scene-ring 2.4s linear infinite; }
 .scene .r2 { animation-delay: -0.8s; }
 .scene .r3 { animation-delay: -1.6s; }
 .scene .waves, .scene .fringes, .scene .bands, .scene .beams { transition: opacity 400ms var(--ease-out); }
@@ -419,7 +445,7 @@ a:hover > .icon-arrow, a:hover .panel-name .icon-arrow { transform: translate(1p
 @keyframes scene-drift { to { transform: translateX(10px); } }
 @keyframes scene-wave { to { transform: scaleX(0.82) skewY(6deg); } }
 @keyframes scene-ring { from { transform: scale(0.05); opacity: 0.7; } to { transform: scale(1); opacity: 0; } }
-@keyframes scene-beam { from { opacity: 0.05; } to { opacity: 0.14; } }
+@keyframes scene-beam { from { opacity: 0.45; } to { opacity: 0.95; } }
 @keyframes scene-bob { to { transform: translateY(-4px); } }
 @keyframes scene-blink { 50% { opacity: 0.25; } }
 @keyframes scene-lift { 0%, 20% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(-30px); opacity: 0.9; } 85% { transform: translateY(-34px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
