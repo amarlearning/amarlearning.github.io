@@ -327,6 +327,16 @@ a:hover > .icon-arrow, a:hover .panel-name .icon-arrow { transform: translate(1p
 .trail-out { padding: 72px 0 0 158px; }
 .trail .trail-out p { max-width: none; margin: 0; }
 
+/* a pen for each: Kanpur and table tennis keep the site's coral, and so does the button */
+.trail { --pen-green: light-dark(#17713f, #5cc48d); --pen-blue: light-dark(#1f5fbf, #86b4ff); --pen-purple: light-dark(#6a48c2, #bba6ff); --pen-amber: light-dark(#94590a, #e6b05a); }
+.trail-stops li:nth-child(2) { --note-ink: var(--pen-green); }
+.trail-stops li:nth-child(3) { --note-ink: var(--pen-blue); }
+.trail-stops li:nth-child(4) { --note-ink: var(--pen-purple); }
+.trail-loop:nth-of-type(1) .scene { --note-ink: var(--pen-green); --mark-ink: var(--pen-green); }
+.trail-loop:nth-of-type(2) .scene { --note-ink: var(--pen-amber); --mark-ink: var(--pen-amber); }
+.trail-loop:nth-of-type(3) .scene { --note-ink: var(--pen-purple); --mark-ink: var(--pen-purple); }
+.trail-loop:nth-of-type(4) .scene { --note-ink: var(--pen-blue); --mark-ink: var(--pen-blue); }
+
 /* the one label you can press: a speech bubble over the observer */
 .trail-look {
   position: absolute; bottom: calc(50.5% + 9px); left: 14.4%; transform: translateX(-50%);
