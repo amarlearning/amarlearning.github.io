@@ -1,4 +1,4 @@
-/* Hallmark · waive 7b · light paper is near-white #fbfaf7 and dark paper #171614, both in the token block · the owner picked burnt orange and soft black on near-white paper for light and davemiye.com's warm dark */
+/* Hallmark · waive 7b · light paper is white #ffffff and dark paper black #0b0b0c, both in the token block · the owner picked burnt orange and soft black on white paper for light and davemiye.com's warm dark */
 /* Hallmark · waive 74 · the greys match the neutral scale kamran.fyi ships · the owner picked those exact greys for this site */
 /* Hallmark · waive 78 · section heads sit inline at title size over notebook rows · a Letter-shaped personal column, the reference reads the same way */
 /* Hallmark · waive 59 · notebook sections separate at 64px with no rules · a single 42rem column of short lists, 120px gaps would leave the page half empty */
@@ -12,6 +12,7 @@
 /* light-dark(): dark unless the visitor picked light (set in custom_head.html); without scripts, the system decides */
 :root { color-scheme: light dark; }
 :root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { --paper-note: #f1f1f0; --paper-photo: #f5f5f4; }   /* taped-in paper, dimmed so it does not glare on the dark page */
 :root[data-theme="dark"] { color-scheme: dark; }
 
 :root {
@@ -27,30 +28,31 @@
   --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* light is near-white paper with a hint of warmth, soft black ink, burnt orange for pen and marks; dark is warm stone, after davemiye.com */
-  --color-paper: light-dark(#fbfaf7, #171614);
-  --color-paper-2: light-dark(#ffffff, #211f1c);
-  --color-paper-3: light-dark(#f1ede6, #2c2a26);
-  --color-paper-art: light-dark(#f8f5ef, #1c1a18);   /* flat backing for the project drawings */
+  /* light is pure white; cards are set apart by a hairline and a soft shadow; soft black ink, burnt orange for pen and marks; dark is black with the same warm text */
+  --color-paper: light-dark(#ffffff, #0b0b0c);
+  --color-paper-2: light-dark(#ffffff, #161617);
+  --color-paper-3: light-dark(#f0f0ef, #242425);
+  --color-paper-art: light-dark(#f7f7f6, #111112);   /* flat backing for the project drawings */
   --color-ink: light-dark(#101010, #ece7df);
-  --color-ink-2: light-dark(#3a322a, #c4baa9);
-  --color-muted: light-dark(#6b6157, #968f83);
-  --color-rule: light-dark(#e8e2d8, #2b2925);
-  --color-rule-strong: light-dark(#d3cabc, #3e3b35);
+  --color-ink-2: light-dark(#33312f, #c4baa9);
+  --color-muted: light-dark(#66625e, #968f83);
+  --color-rule: light-dark(#e6e6e4, #272728);
+  --color-rule-strong: light-dark(#cdcdca, #3c3c3d);
   --color-accent: var(--color-ink);
   --color-focus: var(--color-ink);
   --color-success: light-dark(oklch(50% 0.12 150), oklch(78% 0.11 150));
 
-  /* the notebook on the desk: graph paper under everything, coral handwriting for notes, real paper for taped-in objects */
+  /* the notebook on the desk: dotted paper under everything, coral handwriting for notes, real paper for taped-in objects */
   --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
   --note-ink: light-dark(#b52e08, #f0875f);   /* the pen: handwriting and other text (a touch deeper than the marks so small text stays readable) */
   --mark-ink: light-dark(#d5360c, #f0875f);   /* the marks: scribbles, highlighter, dots, lines */
-  --paper-note: #faf6ec; --paper-photo: #fbf8f2;   /* cream note paper; the whiter border of a printed photo */
-  --note-ink-paper: #b04626;   /* coral on cream paper: the lighter coral falls under 4.5:1 there */
+  --paper-note: #ffffff; --paper-photo: #ffffff;   /* taped-in paper and the border of a printed photo */
+  --note-ink-paper: #b04626;   /* coral on taped-in paper, which stays light in both themes */
   --muted-paper: #635d56;
   --tape: rgb(200 184 150 / 0.75);
-  --grid-line: light-dark(rgb(16 16 16 / 0.06), rgb(236 231 223 / 0.04));   /* light: graph paper in soft black */
-  --lift-shadow: 0 1px 2px rgb(0 0 0 / 0.1), 0 16px 32px -20px light-dark(rgb(60 45 30 / 0.4), rgb(0 0 0 / 0.6));
+  --grid-dot: light-dark(rgb(16 16 16 / 0.2), rgb(236 231 223 / 0.13));   /* the page: dotted notebook paper */
+  --grid-line: light-dark(rgb(16 16 16 / 0.06), rgb(236 231 223 / 0.04));   /* ruled squares on a talk with no thumbnail */
+  --lift-shadow: 0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.1), 0 16px 32px -20px light-dark(rgb(60 45 30 / 0.4), rgb(0 0 0 / 0.6));
   --scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4.5Q10 0 20 4.5T40 4.5' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E");
   --hand-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M1 5.5C4 4.6 8 4.8 12 5M8.5 1.5L12.5 5L8.8 8.6' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 

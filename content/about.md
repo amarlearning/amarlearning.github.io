@@ -20,4 +20,4 @@ I'm open-minded, down to earth, and pretty comfortable in my own company. Still,
 
 {{< offclock >}}
 
-If you're planning a trip to the hills, want to argue about quantum mechanics, or have a coffee recommendation, say hello on [GitHub](https://github.com/amarlearning) or [LinkedIn](https://in.linkedin.com/in/amarlearning).
+If you're planning a trip to the hills, want to argue about quantum mechanics, or have a coffee recommendation, say hello on [X](https://x.com/iamarpandey) or [LinkedIn](https://in.linkedin.com/in/amarlearning).

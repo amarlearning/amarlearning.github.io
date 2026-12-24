@@ -9,15 +9,13 @@ body {
   font-weight: var(--weight-body);
   line-height: 1.65;
   font-feature-settings: "ss01" 0;
-  /* graph paper under every page */
+  /* dotted notebook paper under every page: it scrolls with the words and goes quiet behind them */
+  --quiet: color-mix(in srgb, var(--color-paper) 65%, transparent);
   background-image:
-    radial-gradient(130% 90% at 50% 0%, transparent 55%, var(--color-paper) 100%),
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: auto, 24px 24px, 24px 24px;
-  background-position: 0 0, var(--grid-x) 0, var(--grid-x) 0;
-  background-attachment: fixed;
-  --grid-x: calc(50% + 12px);   /* the column is 26 squares wide, so its edges sit on grid lines */
+    linear-gradient(90deg, transparent calc(50% - 384px), var(--quiet) calc(50% - 312px), var(--quiet) calc(50% + 312px), transparent calc(50% + 384px)),
+    radial-gradient(circle, var(--grid-dot) 1px, transparent 1.6px);
+  background-size: auto, 24px 24px;
+  background-position: 0 0, 50% 0;   /* the column is 26 squares wide, so its edges sit on dots */
 }
 strong, b { color: var(--color-ink); font-weight: var(--weight-strong); }
 a { transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out); }
@@ -282,26 +280,23 @@ a:hover > .icon-arrow, a:hover .tile-head .icon-arrow { transform: translate(1px
 .about p:has(> picture, > img) > em { margin: 6px 0 2px; color: #3b352e; font-family: var(--font-hand); font-size: 1.3rem; line-height: 1.25; }
 
 .offclock {
-  --oc-accent: var(--note-ink-paper); --oc-brew: #7d5236;
+  --oc-accent: var(--mark-ink); --oc-brew: #8a4a2c; --oc-tint: #ffe3d0;   /* the tint is the HNPeek sketch's */
   color-scheme: light;   /* every light-dark() token resolves to its light value on the paper */
   position: relative; margin: var(--space-2xl) 0;
   padding: var(--space-lg) var(--space-lg) var(--space-md);
   border-radius: 3px;
-  background:
-    linear-gradient(rgb(0 0 0 / 0.045) 1px, transparent 1px) 0 0 / 16px 16px,
-    linear-gradient(90deg, rgb(0 0 0 / 0.045) 1px, transparent 1px) 0 0 / 16px 16px,
-    var(--paper-note);
+  background: var(--paper-note);
   box-shadow: var(--lift-shadow);
   color: var(--color-ink-2);
 }
-.prose .oc-title { margin: 0 0 var(--space-sm); color: var(--oc-accent); font-family: var(--font-hand); font-size: 1.75rem; font-weight: 600; line-height: 1; letter-spacing: 0; }
+.prose .oc-title { margin: 0 0 var(--space-sm); color: var(--note-ink); font-family: var(--font-hand); font-size: 1.75rem; font-weight: 600; line-height: 1; letter-spacing: 0; }
 .oc-stage { display: grid; touch-action: pan-y; }
 .oc-scene {
   grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); gap: var(--space-lg); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 16.5rem); gap: var(--space-lg); align-items: center;
 }
 .oc-scene.is-active { visibility: visible; opacity: 1; }
-.oc-scene figcaption { font-size: var(--text-sm); line-height: 1.6; }
+.oc-scene figcaption { font-size: var(--text-body); line-height: 1.6; }
 .oc-scene figcaption strong { display: block; margin-bottom: var(--space-2xs); color: var(--color-ink); font-size: var(--text-md); font-weight: var(--weight-strong); }
 .oc-look {
   display: flex; margin-top: var(--space-sm); padding: 5px 12px;
@@ -324,14 +319,19 @@ a:hover > .icon-arrow, a:hover .tile-head .icon-arrow { transform: translate(1px
 .oc-count { margin-left: auto; color: var(--color-muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
 
 /* the drawings: ink lines, one warm accent for whatever is moving */
-.oc-art { display: block; width: 100%; height: auto; overflow: visible; color: var(--color-ink); }
-.oc-art .ink { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.oc-art .soft { fill: none; stroke: var(--color-muted); stroke-width: 1.25; stroke-linecap: round; }
-.oc-art .dot, .oc-art .star, .oc-art .fringes, .oc-art .bands { fill: currentColor; }
+.oc-art { display: block; width: 100%; height: auto; overflow: visible; color: #3b352e; }
+.oc-art .ink { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.oc-art .ink.fine { stroke-width: 1.1; }
+.oc-art .ink.snow { fill: var(--paper-photo); }
+.oc-scene .nowrap { white-space: nowrap; }
+.oc-art .soft { fill: none; stroke: #b9ae9c; stroke-width: 1.4; stroke-linecap: round; }
+.oc-art .wash, .oc-art .ink.tint { fill: var(--oc-tint); }
+.oc-art .dot, .oc-art .star { fill: currentColor; }
+.oc-art .fringes, .oc-art .bands { fill: var(--oc-accent); }
 .oc-art .flag, .oc-art .light, .oc-art .ball { fill: var(--oc-accent); stroke: none; }
 .oc-art .flag { stroke: var(--oc-accent); }
 .oc-art .stream { fill: none; stroke: var(--oc-accent); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 3 5; animation: oc-flow 0.8s linear infinite; }
-.oc-art .brew { fill: var(--oc-brew); opacity: 0.6; transform-box: fill-box; transform-origin: bottom; animation: oc-fill 6s var(--ease-in-out) infinite; }
+.oc-art .brew { fill: var(--oc-brew); opacity: 0.85; transform-box: fill-box; transform-origin: bottom; animation: oc-fill 6s var(--ease-in-out) infinite; }
 .oc-art .drip { fill: var(--oc-brew); animation: oc-drip 0.9s ease-in infinite; }
 .oc-art .drift { animation: oc-drift 6s var(--ease-in-out) infinite alternate; }
 .oc-art .flag { transform-box: fill-box; transform-origin: left center; animation: oc-wave 1.4s var(--ease-in-out) infinite alternate; }
@@ -342,7 +342,7 @@ a:hover > .icon-arrow, a:hover .tile-head .icon-arrow { transform: translate(1px
 .oc-art .bands, .oc-art .beams { opacity: 0; }
 .observed .oc-art .waves, .observed .oc-art .fringes { opacity: 0; }
 .observed .oc-art .bands, .observed .oc-art .beams { opacity: 1; }
-.oc-art .beam { fill: currentColor; animation: oc-beam 2.4s var(--ease-in-out) infinite alternate; }
+.oc-art .beam { fill: var(--oc-accent); animation: oc-beam 2.4s var(--ease-in-out) infinite alternate; }
 .oc-art .ufo { animation: oc-bob 2.4s var(--ease-in-out) infinite alternate; }
 .oc-art .light { animation: oc-blink 1.2s steps(1) infinite; }
 .oc-art .lifted { animation: oc-lift 5s var(--ease-in-out) infinite; }
@@ -351,7 +351,7 @@ a:hover > .icon-arrow, a:hover .tile-head .icon-arrow { transform: translate(1px
 .oc-art .late { animation-delay: -1.5s; }
 .oc-scene:not(.is-active) * { animation-play-state: paused; }
 @keyframes oc-flow { to { stroke-dashoffset: -8; } }
-@keyframes oc-fill { 0% { transform: scaleY(0.05); } 75%, 92% { transform: scaleY(0.9); opacity: 0.6; } 100% { transform: scaleY(0.9); opacity: 0; } }
+@keyframes oc-fill { 0% { transform: scaleY(0.05); } 75%, 92% { transform: scaleY(0.9); opacity: 0.85; } 100% { transform: scaleY(0.9); opacity: 0; } }
 @keyframes oc-drip { from { transform: translateY(0); opacity: 1; } to { transform: translateY(14px); opacity: 0; } }
 @keyframes oc-drift { to { transform: translateX(10px); } }
 @keyframes oc-wave { to { transform: scaleX(0.82) skewY(6deg); } }
@@ -452,7 +452,7 @@ html:active-view-transition-type(page-turn)::view-transition-new(root) { animati
 
 @media (max-width: 40rem) {
   :root { --gutter: 16px; }
-  body { --grid-x: 16px; }
+  body { background-position: 0 0, 4px 0; }   /* a dot on the left margin */
   body { padding-top: var(--space-xl); }
   header nav { column-gap: var(--space-md); margin-bottom: var(--space-xl); }
 }
